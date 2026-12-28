@@ -25,12 +25,15 @@ jobs:
         uses: actions/checkout@v4
 
       # 纯静态站点：直接把 web/ 发出去，无需 Node 构建
-      - name: Sanity check data
+      - name: Sanity check site
         run: |
           test -f web/index.html
-          test -f web/data.json
-          test -f web/app.js
-          python3 -c "import json;d=json.load(open('web/data.json',encoding='utf-8'));print('enchants:',d['meta']['total'])"
+          test -f web/guide.html
+          test -f web/systems.html
+          test -f web/commands.html
+          test -f web/enchants/index.html
+          python3 -c "import json;d=json.load(open('web/enchants/data.json',encoding='utf-8'));print('enchants:',d['meta']['total'])"
+          python3 .github/scripts/check_links.py web
 
       - name: Disable Jekyll processing
         run: touch web/.nojekyll

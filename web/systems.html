@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>系统详解 · Bright Sky</title>
+<meta name="description" content="Bright Sky 系统详解：霞珀经济、生活技能、每日任务、信仰、钓鱼、保险、快递箱、超市经营、程序化地牢、劫掠者哨点与遗迹探索。">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="" width="36" height="36">
+      <span>Bright Sky<small>官网 · 文档</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    <nav class="nav-links" id="navLinks" aria-label="站内导航">
+      <a href="index.html">首页</a>
+      <a href="guide.html">新手指南</a>
+      <a href="systems.html" aria-current="page">系统详解</a>
+      <a href="commands.html">指令速查</a>
+      <a href="enchants/">附魔大全</a>
+      <a class="btn btn-gold btn-sm nav-cta" href="index.html#join">加入服务器</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap doc">
+  <aside class="doc-side">
+    <h4>本页目录</h4>
+    <nav aria-label="页内目录">
+      <a href="#economy">霞珀经济</a>
+      <a href="#skills">生活技能</a>
+      <a href="#quests">每日任务</a>
+      <a href="#faith">信仰</a>
+      <a href="#fishing">钓鱼</a>
+      <a href="#crates">签到与快递箱</a>
+      <a href="#insurance">保险</a>
+      <a href="#supermarket">超市经营</a>
+      <a href="#cooking">烹饪与酿酒</a>
+      <a href="#dungeon">程序化地牢</a>
+      <a href="#outpost">劫掠者哨点</a>
+      <a href="#relics">遗迹探索</a>
+      <a href="#enchant">附魔</a>
+      <a href="#protect">领地与保护</a>
+    </nav>
+    <div class="sep"></div>
+    <h4>其他文档</h4>
+    <nav aria-label="其他文档">
+      <a href="guide.html">新手指南</a>
+      <a href="commands.html">指令速查</a>
+      <a href="enchants/">附魔大全</a>
+    </nav>
+  </aside>
+
+  <article class="doc-body">
+    <h1>系统详解</h1>
+    <p class="lead">服务器里每一套系统的规则与数值。数值可能会随版本调整，以游戏内显示为准。</p>
+
+    <h2 id="economy">霞珀经济</h2>
+    <p>霞珀是服务器的主货币，有两种形态：<strong>实体霞珀</strong>放在背包里，可以交易；<strong>账户余额</strong>存在银行里。在主城的银行可以把实体霞珀一键换成余额，比例为 <strong>1 : 100</strong>。</p>
+    <table>
+      <thead><tr><th scope="col">获取</th><th scope="col">消耗</th></tr></thead>
+      <tbody>
+        <tr><td>每日签到 100 霞珀</td><td>晋升权限组</td></tr>
+        <tr><td>每日任务与任务商店</td><td>购买保险</td></tr>
+        <tr><td>超市经营所得客流量</td><td>资源世界随机传送，每次 100</td></tr>
+        <tr><td>回收商店出售物品</td><td>系统商店购物</td></tr>
+        <tr><td>冒险掉落与遗迹精英怪</td><td>超市进货与店面升级</td></tr>
+      </tbody>
+    </table>
+    <h3>权限晋升</h3>
+    <table>
+      <thead><tr><th scope="col">等级</th><th scope="col">称号</th><th scope="col">所需霞珀</th></tr></thead>
+      <tbody>
+        <tr><td>Lv.1</td><td>旅者</td><td>1,000</td></tr>
+        <tr><td>Lv.2</td><td>造师</td><td>5,000</td></tr>
+        <tr><td>Lv.3</td><td>领主</td><td>10,000</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="skills">生活技能</h2>
+    <p>共 11 项技能，每项最高 100 级。日常行为会自然地积累经验：挖方块练挖矿，收作物练农业，钓鱼练钓鱼。</p>
+    <table>
+      <thead><tr><th scope="col">采集与生产</th><th scope="col">战斗与生活</th></tr></thead>
+      <tbody>
+        <tr><td>农业</td><td>弓术</td></tr>
+        <tr><td>采集</td><td>防御</td></tr>
+        <tr><td>挖矿</td><td>格斗</td></tr>
+        <tr><td>钓鱼</td><td>敏捷</td></tr>
+        <tr><td>挖掘</td><td>炼金</td></tr>
+        <tr><td>—</td><td>附魔</td></tr>
+      </tbody>
+    </table>
+    <p>每项技能有 5 个被动能力和 1 个消耗法力的主动技，另有属性面板、技能指南和排行榜。</p>
+
+    <h2 id="quests">每日任务</h2>
+    <p>默认每天可以接 <strong>3 个</strong>任务，每天可刷新 5 个。在任务菜单里接取、放弃和领取奖励，完成后还能在<strong>任务商店</strong>用任务代币兑换物品。</p>
+
+    <h2 id="faith">信仰</h2>
+    <p>从 10 位神灵中选择一位信仰，献上供品来获得信仰加成。已供奉的神灵可以在主城的「神灵图鉴」里查看。</p>
+    <p>神灵：司长生、埃莱菈、菲尔德、妮薇尔、飞天意面神教、若汀、睡教、维特·雷杰姆、温西、烟雨。</p>
+
+    <h2 id="fishing">钓鱼</h2>
+    <table>
+      <thead><tr><th scope="col">内容</th><th scope="col">数量</th></tr></thead>
+      <tbody>
+        <tr><td>鱼种</td><td>约 90 种</td></tr>
+        <tr><td>钓竿</td><td>6 种</td></tr>
+        <tr><td>鱼饵</td><td>13 种（8 种渔袋饵、5 种副手香）</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>渔袋饵</strong>放进渔袋生效，例如增加稀有鱼出现几率的香草饵、能钓到岩浆鱼类的岩浆饵。</li>
+      <li><strong>副手香</strong>拿在副手生效，可以强行钓出对应时段的鱼：晨光香、正午香、黄昏香、深夜香、雷雨香。</li>
+      <li><strong>渔袋</strong>可以右键打开，鱼获自动入袋，支持 6 级扩容，鱼市可以整袋收购。</li>
+    </ul>
+
+    <h2 id="crates">签到与快递箱</h2>
+    <p>每天签到固定获得 <strong>1 个每日快递箱和 100 霞珀</strong>。连续签到 3 天奖励翻倍，连续 7 天有额外实物奖励，漏签可以使用补签卡。</p>
+    <p><strong>每日快递</strong>的奖池里有食物、金锭、紫水晶锭、附魔之瓶、保险兑换券，以及两件稀有奖励：</p>
+    <table>
+      <thead><tr><th scope="col">奖励</th><th scope="col">概率</th></tr></thead>
+      <tbody>
+        <tr><td>纸板鞘翅</td><td>约 0.77%</td></tr>
+        <tr><td>更好的纸板鞘翅</td><td>约 0.19%</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="insurance">保险</h2>
+    <table>
+      <thead><tr><th scope="col">类型</th><th scope="col">价格</th><th scope="col">说明</th></tr></thead>
+      <tbody>
+        <tr><td>单次保险</td><td>50 霞珀</td><td>最多持有 99 次</td></tr>
+        <tr><td>包日保险</td><td>500 霞珀</td><td>24 小时内不限次数</td></tr>
+      </tbody>
+    </table>
+    <p>在资源世界死亡时会自动消耗，保护身上的物品不掉落，先扣包日，再扣次数。保险也可以兑换成券送给别人。</p>
+
+    <h2 id="supermarket">超市经营</h2>
+    <p>在家园开一家属于自己的店。店铺一共分 14 种类型，从杂货铺、饭店、书店到武器店、附魔铺，每种类型对应一种工作方块。</p>
+    <h3>开店流程</h3>
+    <ol>
+      <li><strong>圈地。</strong>领取圈地工具，左键和右键分别选定两个对角。范围最大 32 × 32 × 32。</li>
+      <li><strong>布置店铺。</strong>范围内需要放 <strong>1 个收银台</strong>、至少 <strong>4 个货架</strong>和一个箱子，并放好对应店型的工作方块。</li>
+      <li><strong>创建商店</strong>并给它起个名字。</li>
+      <li><strong>开始营业。</strong>顾客会陆续来到收银台下单，把订单要的商品放进收银台，箱子会自动处理。</li>
+      <li><strong>赚取客流量</strong>，用来升级店面或在奖励兑换里换取物品。</li>
+    </ol>
+    <h3>店员与经营</h3>
+    <ul>
+      <li>可以邀请其他玩家当店员，每家店最多 3 名，一起照看生意。</li>
+      <li>店铺需要<strong>每天交租</strong>，不交租会影响经营。</li>
+      <li>经营中会遇到突发状况：乞丐只肯把订单交给店主，小偷会贴着货架偷货，自然灾害和节庆则会让客流增减。</li>
+      <li>用出货单指定店铺要卖的商品，用店铺信息查看等级、租金和客流。</li>
+    </ul>
+    <div class="callout"><b>入口：</b>手持「面包机」右键，或输入 <code>/supermarket</code> 打开超市菜单；<code>/spmk 面板</code> 可以打开管理面板，查看自己经营的所有店铺。</div>
+
+    <h2 id="cooking">烹饪与酿酒</h2>
+    <p>农田里种出来的作物可以进一步加工。灶台、砧板、厨具架和烤架构成了一套完整的烹饪流程，砧板上有数十种切割配方，刀具的材质会影响切割。酿造成的酒可以自己喝，也可以放进桶里慢慢陈化。</p>
+
+    <h2 id="dungeon">程序化地牢</h2>
+    <p>地牢每次进入都会<strong>重新拼装房间</strong>，两次探索不会走同一条路。目前开放两个地牢，其中 <code>mossdeep</code> 分为林冠、洞窟、熔炉、冰川、根须五层，尽头是守望者圣所与竞技场 Boss。</p>
+    <ul>
+      <li>队伍人数 1 到 4 人，在主城打开地牢菜单即可开始。</li>
+      <li>进入时只能携带 <strong>9 件物品</strong>，其余会寄存在副本背包里，离开时归还。</li>
+      <li>首次进入会发放一套基础装备：铁剑、盾、铁胸甲和面包。</li>
+      <li>地牢内会限制一部分指令，避免把外部物品带进去。</li>
+      <li>中途掉线有两分钟的时间可以重新连接。</li>
+    </ul>
+
+    <h2 id="outpost">劫掠者哨点</h2>
+    <p>资源世界的每天会<strong>随机出现 3 次</strong>劫掠者哨点，出现时全服播报坐标，6 小时内没人挑战就会撤离。</p>
+    <ol>
+      <li>手持 <strong>1 个绿宝石</strong>右键哨点本体开启进攻，绿宝石会被消耗。</li>
+      <li>每个阶段会刷出一波劫掠者，全部清除之前本体无法被攻击。</li>
+      <li>清空后攻击本体。每个阶段最多打掉本体 20% 的生命，达到上限就进入下一阶段。</li>
+      <li>五个阶段累计打满 100%，哨点被摧毁。</li>
+    </ol>
+    <p>本体不会移动，但会时不时把周围的玩家震飞。击败后，所有参与过的玩家都会获得奖励：<strong>门票 1 到 2 张</strong>，以及<strong>霞珀 1 到 10 个</strong>。只要对本体或小怪造成过伤害，或者战斗时身处哨点附近，都算参与。</p>
+
+    <h2 id="relics">遗迹探索</h2>
+    <p>资源世界里分布着遗迹结构，由五档怪物驻守，越稀有的怪越强，战利品也越好。掉落按玩家独立结算，组队时每个人都能拿到自己的那一份。</p>
+    <table>
+      <thead><tr><th scope="col">品阶</th><th scope="col">生命值</th><th scope="col">攻击力</th></tr></thead>
+      <tbody>
+        <tr><td>普通</td><td>18 – 26</td><td>3 – 4</td></tr>
+        <tr><td>优秀</td><td>24 – 40</td><td>4 – 6</td></tr>
+        <tr><td>稀有</td><td>34 – 52</td><td>5 – 7</td></tr>
+        <tr><td>史诗</td><td>50 – 72</td><td>7 – 9</td></tr>
+        <tr><td>传奇</td><td>70 – 108</td><td>8 – 11</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="enchant">附魔</h2>
+    <p>服务器收录了 253 项附魔与技能，包括原版附魔、自定义附魔、主动技能、被动附魔和诅咒。它们的具体数值可以在<a href="enchants/">附魔大全</a>里查询：按名称搜索，或者点装备标签反查这件装备能附什么。</p>
+
+    <h2 id="protect">领地与保护</h2>
+    <ul>
+      <li><strong>领地：</strong>在家园圈出属于自己的范围，别人无法修改。可以邀请朋友加入。</li>
+      <li><strong>全局规则：</strong>主城和家园禁止爆炸破坏和火势蔓延。</li>
+      <li><strong>方块日志：</strong>每一个方块的改动都有记录，被破坏可以申请回滚。</li>
+    </ul>
+
+    <div class="pager">
+      <a class="btn btn-ghost" href="guide.html">← 新手指南</a>
+      <a class="btn" href="commands.html">指令速查 →</a>
+    </div>
+  </article>
+</div>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a class="brand" href="index.html"><img src="logo.png" alt="" width="28" height="28"><span style="font-size:15px">Bright Sky</span></a>
+    <nav aria-label="页脚导航">
+      <a href="guide.html">新手指南</a>
+      <a href="systems.html">系统详解</a>
+      <a href="commands.html">指令速查</a>
+      <a href="enchants/">附魔大全</a>
+      <a href="https://github.com/leafpaper47/BrightSky" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <span class="copy">交流群 QQ 839663702 · 非官方站点，与 Mojang、Microsoft 无关联</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

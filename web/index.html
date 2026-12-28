@@ -3,88 +3,453 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>白熊附魔大全 · BrightSky</title>
-<meta name="description" content="Aiyatsbus 与 NereusOpus 附魔速查：按名字搜索、按物品反查、品质与数值一览。">
-<meta name="theme-color" content="#101722">
+<title>Bright Sky · 我的世界服务器官网｜社交生存 · 家园 · 超市经营 · 程序化地牢</title>
+<meta name="description" content="Bright Sky 是一个长期、慢节奏的我的世界 Java 群组生存服务器：家园领地、生活技能、超市经营、钓鱼、程序化地牢与劫掠者哨点。查看新手指南、系统详解与指令速查。">
+<meta name="theme-color" content="#0b1220">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header class="hd">
-  <div class="hd-in">
-    <a class="brand" href="./">
-      <img src="logo.png" alt="" width="34" height="34">
-      <span class="brand-t">白熊附魔大全</span>
-      <span class="brand-s">BrightSky</span>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="" width="36" height="36">
+      <span>Bright Sky<small>官网 · 文档</small></span>
     </a>
-    <div class="hd-stat" id="hdStat"></div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    <nav class="nav-links" id="navLinks" aria-label="站内导航">
+      <a href="index.html" aria-current="page">首页</a>
+      <a href="guide.html">新手指南</a>
+      <a href="systems.html">系统详解</a>
+      <a href="commands.html">指令速查</a>
+      <a href="enchants/">附魔大全</a>
+      <a class="btn btn-gold btn-sm nav-cta" href="#join">加入服务器</a>
+    </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="search">
-    <div class="sb">
-      <span class="sb-ico" aria-hidden="true">🔍</span>
-      <input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false"
-             placeholder="搜附魔名或效果：爆炸、时运、冷却、挖掘…" aria-label="搜索附魔">
-      <button id="clear" class="sb-clear" hidden aria-label="清空">✕</button>
-    </div>
-    <p class="hint">输入即筛选 · 支持中文名 / 英文 ID / 效果关键词 / 参数名 · 点卡片看完整数值</p>
-  </section>
+<main>
 
-  <section class="filters">
-    <div class="frow">
-      <span class="flabel">穿在</span>
-      <div class="chips" id="chipsTarget"></div>
-    </div>
-    <div class="frow">
-      <span class="flabel">品质</span>
-      <div class="chips" id="chipsRarity"></div>
-    </div>
-    <div class="frow">
-      <span class="flabel">来源</span>
-      <div class="chips" id="chipsSrc"></div>
-    </div>
-  </section>
+<!-- 首屏 -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <span class="eyebrow">Minecraft Java 群组生存服</span>
+    <h1>Bright Sky<span>在这里，四季日永不落幕</span></h1>
+    <p class="lead">一个适合<em>长期生活</em>的服务器：在家园盖房子、种地钓鱼、经营一家属于自己的超市，或者约上朋友下程序化地牢。不赶进度，慢慢玩。</p>
 
-  <div class="resbar">
-    <div id="resCount" class="rescount"></div>
-    <div class="resbar-r">
-      <select id="sort" aria-label="排序">
-        <option value="rarity">按品质（高→低）</option>
-        <option value="name">按名称</option>
-        <option value="level">按最高等级</option>
-        <option value="src">按来源</option>
-      </select>
-      <button id="reset" class="btn-ghost">重置</button>
+    <div class="join" id="join">
+      <div class="addr">
+        <div>
+          <div class="addr-label">JAVA 版服务器地址</div>
+          <div class="addr-value">mc31.rhymc.com:35003</div>
+        </div>
+        <button class="btn btn-primary" type="button" data-copy="mc31.rhymc.com:35003">复制地址</button>
+      </div>
+      <a class="btn" href="guide.html">新手指南</a>
+    </div>
+
+    <div class="hero-meta">
+      <span>版本 <b>Java 26.1 – 26.3</b></span>
+      <span>类型 <b>生存 · 群组服</b></span>
+      <span>交流群 <b>QQ 839663702</b></span>
     </div>
   </div>
 
-  <div id="list" class="grid"></div>
-  <p id="empty" class="empty" hidden>没有符合条件的附魔，试试换个关键词或点「重置」。</p>
+  <!-- 像素风黄昏场景（纯 SVG，无外部资源） -->
+  <div class="hero-scene" aria-hidden="true">
+    <svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" role="presentation" focusable="false">
+      <!-- 星星 -->
+      <g fill="#d6f3f8">
+        <rect x="24" y="14" width="2" height="2" opacity=".85"/><rect x="70" y="30" width="2" height="2" opacity=".5"/>
+        <rect x="118" y="10" width="2" height="2" opacity=".7"/><rect x="150" y="40" width="2" height="2" opacity=".45"/>
+        <rect x="206" y="16" width="2" height="2" opacity=".6"/><rect x="256" y="52" width="2" height="2" opacity=".5"/>
+        <rect x="262" y="8" width="2" height="2" opacity=".8"/>
+      </g>
+      <!-- 太阳 -->
+      <g fill="#ffe08f">
+        <rect x="290" y="18" width="12" height="4"/><rect x="286" y="22" width="20" height="4"/>
+        <rect x="282" y="26" width="28" height="12"/><rect x="286" y="38" width="20" height="4"/><rect x="290" y="42" width="12" height="4"/>
+      </g>
+      <g fill="#ffe08f" opacity=".18">
+        <rect x="278" y="14" width="36" height="36"/>
+      </g>
+      <!-- 云 -->
+      <g fill="#9ed8ff" opacity=".16">
+        <rect x="176" y="24" width="28" height="4"/><rect x="184" y="20" width="12" height="4"/><rect x="192" y="28" width="16" height="4"/>
+        <rect x="46" y="42" width="24" height="4"/><rect x="54" y="38" width="10" height="4"/>
+      </g>
+      <!-- 远山 -->
+      <polygon points="0,96 0,66 12,66 12,58 24,58 24,50 36,50 36,58 48,58 48,70 60,70 60,82 72,82 72,96" fill="#182f4c"/>
+      <rect x="24" y="50" width="12" height="6" fill="#2c4b70"/>
+      <polygon points="84,96 84,78 100,78 100,70 112,70 112,62 124,62 124,70 136,70 136,80 148,80 148,90 160,90 160,96" fill="#1b3654"/>
+      <polygon points="150,96 150,84 166,84 166,76 178,76 178,70 190,70 190,80 202,80 202,88 214,88 214,96" fill="#182f4c"/>
+      <polygon points="196,96 196,80 210,80 210,72 222,72 222,66 234,66 234,74 246,74 246,84 258,84 258,96" fill="#1b3654"/>
+      <!-- 近丘 -->
+      <polygon points="0,96 0,88 40,88 40,92 90,92 90,86 130,86 130,92 200,92 200,88 320,88 320,96" fill="#1d4638"/>
+      <!-- 树 -->
+      <g>
+        <rect x="40" y="84" width="4" height="12" fill="#5a3d26"/>
+        <rect x="32" y="72" width="20" height="12" fill="#3f8f3a"/><rect x="36" y="68" width="12" height="4" fill="#4fa848"/>
+        <rect x="122" y="82" width="4" height="14" fill="#5a3d26"/>
+        <rect x="114" y="72" width="20" height="10" fill="#3f8f3a"/><rect x="118" y="68" width="12" height="4" fill="#4fa848"/>
+        <rect x="178" y="84" width="4" height="12" fill="#5a3d26"/>
+        <rect x="172" y="76" width="16" height="8" fill="#3f8f3a"/><rect x="176" y="72" width="8" height="4" fill="#4fa848"/>
+      </g>
+      <!-- 小屋 -->
+      <g>
+        <rect x="244" y="70" width="16" height="4" fill="#8f4635"/>
+        <rect x="240" y="74" width="24" height="4" fill="#a8563f"/>
+        <rect x="236" y="78" width="32" height="4" fill="#a8563f"/>
+        <rect x="232" y="82" width="40" height="14" fill="#b9a38a"/>
+        <rect x="232" y="82" width="40" height="2" fill="#8f7a63"/>
+        <rect x="248" y="86" width="8" height="10" fill="#5a3d26"/>
+        <rect x="238" y="86" width="6" height="6" fill="#ffe08f"/>
+        <rect x="260" y="86" width="6" height="6" fill="#ffe08f"/>
+      </g>
+      <!-- 地面 -->
+      <rect x="0" y="96" width="320" height="6" fill="#5fae43"/>
+      <rect x="0" y="96" width="320" height="2" fill="#82d45c"/>
+      <rect x="0" y="102" width="320" height="18" fill="#6b4a2f"/>
+      <g fill="#5a3d26">
+        <rect x="20" y="106" width="6" height="3"/><rect x="76" y="110" width="8" height="3"/><rect x="128" y="106" width="5" height="3"/>
+        <rect x="160" y="113" width="7" height="3"/><rect x="210" y="107" width="6" height="3"/><rect x="268" y="111" width="8" height="3"/><rect x="300" y="106" width="5" height="3"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- 数据 -->
+<section class="section">
+  <div class="wrap">
+    <div class="stats">
+      <div><b>1600+</b><span>自定义物品</span></div>
+      <div><b>1100+</b><span>合成配方</span></div>
+      <div><b>253</b><span>附魔与技能</span></div>
+      <div><b>4</b><span>各具特色的子服</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 子服 -->
+<section class="section alt" id="servers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Servers</div>
+      <h2>四个子服，一种生活</h2>
+      <p>通过群组网络互相连通，在游戏里的传送菜单即可穿梭，不用重新连接。</p>
+    </div>
+    <div class="grid grid-4">
+      <article class="card server">
+        <div class="server-top"><span class="server-dot"></span><h3>主城</h3></div>
+        <div class="server-body">
+          <p>所有功能的枢纽，也是大家的公共客厅。</p>
+          <ul>
+            <li>银行、签到与每日回收</li>
+            <li>权限晋升、称号与家具商城</li>
+            <li>程序化地牢入口</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card server">
+        <div class="server-top"><span class="server-dot"></span><h3>家园</h3></div>
+        <div class="server-body">
+          <p>长期生存的世界，你的家在这里。</p>
+          <ul>
+            <li>领地保护与方块日志</li>
+            <li>生活技能、每日任务、钓鱼</li>
+            <li>超市经营与农牧烹饪</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card server">
+        <div class="server-top"><span class="server-dot"></span><h3>资源世界</h3></div>
+        <div class="server-body">
+          <p>主世界、地狱、末地三界，随便挖随便探索。</p>
+          <ul>
+            <li>随机传送，落地即冒险</li>
+            <li>五档遗迹怪物，逐人掉落</li>
+            <li>劫掠者临时哨点</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card server">
+        <div class="server-top"><span class="server-dot"></span><h3>活动世界</h3></div>
+        <div class="server-body">
+          <p>不定期开放的小游戏与活动场地。</p>
+          <ul>
+            <li>狼人杀</li>
+            <li>近距离语音</li>
+            <li>节日主题活动</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 特色玩法 -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="kicker">Features</div>
+      <h2>在这里可以做什么</h2>
+      <p>每一套系统都能单独玩很久，也可以串成属于你自己的节奏。</p>
+    </div>
+    <div class="grid grid-3">
+
+      <article class="card">
+        <span class="num">01</span>
+        <h3>经营一家超市</h3>
+        <p>圈一块地、放一张收银台，就能开张。14 种店型任选，接待顾客完成订单赚取客流量，再升级店面、雇店员。偶尔还会遇到乞丐、小偷和突发新闻。</p>
+        <a class="card-link" href="systems.html#supermarket">了解超市经营 →</a>
+      </article>
+
+      <article class="card">
+        <span class="num">02</span>
+        <h3>程序化地牢</h3>
+        <p>每次进入都会重新拼装房间的副本，带上最多 9 件装备，单人或组队最多 4 人。一路战斗到守望者圣所，击败镇守的 Boss。</p>
+        <a class="card-link" href="systems.html#dungeon">了解地牢 →</a>
+      </article>
+
+      <article class="card">
+        <span class="num">03</span>
+        <h3>劫掠者临时哨点</h3>
+        <p>每天随机出现 3 次，全服播报坐标。带上一颗绿宝石开启进攻，清空五个阶段的劫掠者后才能攻击哨点本体——小心它把你震飞。</p>
+        <a class="card-link" href="systems.html#outpost">了解哨点 →</a>
+      </article>
+
+      <article class="card">
+        <span class="num">04</span>
+        <h3>11 项生活技能</h3>
+        <p>农业、采集、挖矿、钓鱼、弓术、格斗……每项最高 100 级。升级会解锁被动能力和一个法力主动技，还能在排行榜上和别人比一比。</p>
+        <a class="card-link" href="systems.html#skills">了解技能 →</a>
+      </article>
+
+      <article class="card">
+        <span class="num">05</span>
+        <h3>钓鱼与收藏</h3>
+        <p>约 90 种鱼、6 种钓竿、13 种鱼饵。不同的「香」能把对应时段的鱼钓上来，鱼获自动收进渔袋，还能参加钓鱼比赛。</p>
+        <a class="card-link" href="systems.html#fishing">了解钓鱼 →</a>
+      </article>
+
+      <article class="card">
+        <span class="num">06</span>
+        <h3>信仰与神灵</h3>
+        <p>从 10 位神灵中选择你的信仰，献上供品换取加成。从司长生到飞天意面神教，总有一位适合你。</p>
+        <a class="card-link" href="systems.html#faith">了解信仰 →</a>
+      </article>
+
+      <article class="card">
+        <span class="num">07</span>
+        <h3>烹饪与酿酒</h3>
+        <p>灶台、砧板、厨具架一应俱全。种出来的作物可以做成一顿正餐，也能放进橡木桶慢慢酿成一坛酒。</p>
+        <a class="card-link" href="systems.html#cooking">了解烹饪 →</a>
+      </article>
+
+      <article class="card">
+        <span class="num">08</span>
+        <h3>遗迹探索</h3>
+        <p>资源世界里散落着遗迹结构，普通、优秀、稀有、史诗、传奇五档怪物守着战利品。掉落按玩家独立结算，一起打也不用抢。</p>
+        <a class="card-link" href="systems.html#relics">了解遗迹 →</a>
+      </article>
+
+      <article class="card">
+        <span class="num">09</span>
+        <h3>附魔与装备</h3>
+        <p>253 项附魔与技能可以查询：按名称搜索，或者按装备反查能附什么，点开查看完整数值。</p>
+        <a class="card-link" href="enchants/">打开附魔大全 →</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 新玩家三步 -->
+<section class="section alt" id="start">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Getting started</div>
+      <h2>三步开始你的生活</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>添加服务器</h3>
+        <p>在多人游戏里添加 <code>mc31.rhymc.com:35003</code>。支持 Java 版 26.1 到 26.3，推荐使用 26.3。首次进入请同意服务器资源包，自定义物品的贴图由它提供。</p>
+      </div>
+      <div class="step">
+        <h3>领取第一天</h3>
+        <p>上线后输入 <code>/signin</code> 签到，每天固定获得一个每日快递和 100 霞珀。快递箱能开出材料、保险券，运气好还有纸板鞘翅。</p>
+      </div>
+      <div class="step">
+        <h3>安顿下来</h3>
+        <p>打开主菜单 <code>/main</code>，在传送菜单里前往家园，圈一块属于自己的领地。之后接几个每日任务，去资源世界挖矿，或者直接开始筹备你的超市。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 经济 -->
+<section class="section" id="economy">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Economy</div>
+      <h2>一种货币：霞珀</h2>
+      <p>服务器里流通的货币叫霞珀。它既在背包里以实体形式存在，也可以存进账户，1 个实体霞珀兑换 100 霞珀余额。</p>
+    </div>
+    <div class="econ">
+      <div class="panel">
+        <h3><span class="coin"></span>怎么赚</h3>
+        <ul>
+          <li>每日签到，固定 100 霞珀</li>
+          <li>完成每日任务，在任务商店兑换</li>
+          <li>经营超市，用客流量兑换</li>
+          <li>把多余物品卖给回收商店</li>
+          <li>探索冒险与击杀遗迹精英怪</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3><span class="coin"></span>怎么花</h3>
+        <ul>
+          <li>晋升权限组，解锁更多功能</li>
+          <li>购买保险，在资源世界死亡不掉落</li>
+          <li>资源世界随机传送，每次 100 霞珀</li>
+          <li>系统商店购买家具、附魔与材料</li>
+          <li>超市进货与店面升级</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h3>权限晋升</h3>
+      <p style="margin-top:6px;color:var(--ink-dim);font-size:15px">在主城的晋升菜单里用霞珀逐级晋升，每一级都会解锁新的权限。</p>
+      <table class="ranks">
+        <thead><tr><th scope="col">等级</th><th scope="col">称号</th><th scope="col">所需霞珀</th></tr></thead>
+        <tbody>
+          <tr><td>Lv.1</td><td>旅者</td><td>1,000</td></tr>
+          <tr><td>Lv.2</td><td>造师</td><td>5,000</td></tr>
+          <tr><td>Lv.3</td><td>领主</td><td>10,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 文档 -->
+<section class="section alt" id="docs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Documentation</div>
+      <h2>玩家文档</h2>
+      <p>游戏里的主菜单点「维基」就会来到这里。</p>
+    </div>
+    <div class="grid grid-2">
+      <a class="card doc-card" href="guide.html">
+        <svg class="px" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="8" height="8" fill="#b9a38a"/><rect x="1" y="1" width="8" height="1" fill="#d8c7a8"/><rect x="2" y="3" width="6" height="1" fill="#5a3d26"/><rect x="2" y="5" width="6" height="1" fill="#5a3d26"/><rect x="2" y="7" width="4" height="1" fill="#5a3d26"/></svg>
+        <div>
+          <h3>新手指南</h3>
+          <p>进服前的准备、第一天该做什么、死亡与保险、常见问题。</p>
+        </div>
+      </a>
+      <a class="card doc-card" href="systems.html">
+        <svg class="px" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="4" height="4" fill="#90e1ec"/><rect x="5" y="1" width="4" height="4" fill="#ffe08f"/><rect x="1" y="5" width="4" height="4" fill="#6fbf4a"/><rect x="5" y="5" width="4" height="4" fill="#9ed8ff"/></svg>
+        <div>
+          <h3>系统详解</h3>
+          <p>经济、技能、任务、信仰、钓鱼、超市、地牢、哨点等每个系统的规则与数值。</p>
+        </div>
+      </a>
+      <a class="card doc-card" href="commands.html">
+        <svg class="px" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="2" width="8" height="6" fill="#1a2a45"/><rect x="2" y="4" width="1" height="1" fill="#90e1ec"/><rect x="3" y="5" width="1" height="1" fill="#90e1ec"/><rect x="5" y="4" width="3" height="1" fill="#ffe08f"/><rect x="5" y="6" width="2" height="1" fill="#9fb0c0"/></svg>
+        <div>
+          <h3>指令速查</h3>
+          <p>玩家常用的指令一览，按场景分类。</p>
+        </div>
+      </a>
+      <a class="card doc-card" href="enchants/">
+        <svg class="px" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="2" height="6" fill="#9ed8ff"/><rect x="3" y="2" width="4" height="2" fill="#cfeef5"/><rect x="4" y="7" width="2" height="2" fill="#ffe08f"/><rect x="2" y="3" width="1" height="1" fill="#fff"/><rect x="7" y="5" width="1" height="1" fill="#fff"/></svg>
+        <div>
+          <h3>附魔大全</h3>
+          <p>253 项附魔与技能，支持搜索与按装备反查。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 常见问题 -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="kicker">FAQ</div>
+      <h2>常见问题</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>需要什么版本的游戏？</summary>
+        <p>Java 版 26.1 到 26.3 都可以进入，推荐使用 26.3 以获得完整的界面与贴图效果。</p>
+      </details>
+      <details>
+        <summary>没有正版账号可以玩吗？</summary>
+        <p>可以，正版账号与离线账号都能进入服务器。</p>
+      </details>
+      <details>
+        <summary>进入时提示下载资源包，需要同意吗？</summary>
+        <p>需要。服务器的大量自定义物品、家具和菜单依靠资源包显示。拒绝后物品会显示为缺失贴图。</p>
+      </details>
+      <details>
+        <summary>死亡会掉落物品吗？</summary>
+        <p>主城和家园不会掉落。资源世界会掉落，建议出发前购买保险：单次 50 霞珀，或 500 霞珀包日。</p>
+      </details>
+      <details>
+        <summary>怎么保护自己的建筑？</summary>
+        <p>在家园用领地工具圈出领地，别人就无法修改或开启其中的方块与容器。所有方块改动都有日志可查，被破坏了可以申请回滚。</p>
+      </details>
+      <details>
+        <summary>怎么去资源世界？</summary>
+        <p>打开传送菜单，选择资源主世界、资源地狱或资源末地。直接传送免费，随机传送每次消耗 100 霞珀。</p>
+      </details>
+      <details>
+        <summary>服务器是长期服吗？会不会定期删档？</summary>
+        <p>是。Bright Sky 定位为长期生存服，家园世界不会重置，可以放心建设。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 结尾 -->
+<section class="cta">
+  <div class="wrap">
+    <h2>今天就来安个家</h2>
+    <p>复制地址，添加到多人游戏，我们在主城等你。</p>
+    <div class="join">
+      <div class="addr">
+        <div>
+          <div class="addr-label">JAVA 版服务器地址</div>
+          <div class="addr-value">mc31.rhymc.com:35003</div>
+        </div>
+        <button class="btn btn-primary" type="button" data-copy="mc31.rhymc.com:35003">复制地址</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer class="ft">
-  <span>数据由 Aiyatsbus 与 NereusOpus 的默认配置自动生成</span>
-  <span class="dot">·</span>
-  <a href="https://github.com/leafpaper47/BrightSky" target="_blank" rel="noopener">GitHub</a>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a class="brand" href="index.html"><img src="logo.png" alt="" width="28" height="28"><span style="font-size:15px">Bright Sky</span></a>
+    <nav aria-label="页脚导航">
+      <a href="guide.html">新手指南</a>
+      <a href="systems.html">系统详解</a>
+      <a href="commands.html">指令速查</a>
+      <a href="enchants/">附魔大全</a>
+      <a href="https://github.com/leafpaper47/BrightSky" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <span class="copy">交流群 QQ 839663702 · 非官方站点，与 Mojang、Microsoft 无关联</span>
+  </div>
 </footer>
 
-<!-- 详情面板 -->
-<div id="drawer" class="drawer" hidden>
-  <div class="drawer-bd" id="drawerBd"></div>
-  <aside class="drawer-p" role="dialog" aria-modal="true" aria-labelledby="drawerTtl">
-    <div class="drawer-hd">
-      <span class="drawer-ttl" id="drawerTtl"></span>
-      <button id="drawerX" class="drawer-x" aria-label="关闭">✕</button>
-    </div>
-    <div class="drawer-scroll" id="drawerScroll">
-      <div id="drawerBody"></div>
-    </div>
-  </aside>
-</div>
-
-<script src="app.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>

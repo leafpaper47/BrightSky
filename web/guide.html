@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>新手指南 · Bright Sky</title>
+<meta name="description" content="Bright Sky 新手指南：进服前的准备、第一天该做什么、死亡与保险、常见问题。">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="" width="36" height="36">
+      <span>Bright Sky<small>官网 · 文档</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    <nav class="nav-links" id="navLinks" aria-label="站内导航">
+      <a href="index.html">首页</a>
+      <a href="guide.html" aria-current="page">新手指南</a>
+      <a href="systems.html">系统详解</a>
+      <a href="commands.html">指令速查</a>
+      <a href="enchants/">附魔大全</a>
+      <a class="btn btn-gold btn-sm nav-cta" href="index.html#join">加入服务器</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap doc">
+  <aside class="doc-side">
+    <h4>本页目录</h4>
+    <nav aria-label="页内目录">
+      <a href="#prepare">进服前的准备</a>
+      <a href="#first-day">第一天做什么</a>
+      <a href="#home">安家与领地</a>
+      <a href="#money">赚取霞珀</a>
+      <a href="#death">死亡与保险</a>
+      <a href="#next">接下来玩什么</a>
+      <a href="#help">遇到问题</a>
+    </nav>
+    <div class="sep"></div>
+    <h4>其他文档</h4>
+    <nav aria-label="其他文档">
+      <a href="systems.html">系统详解</a>
+      <a href="commands.html">指令速查</a>
+      <a href="enchants/">附魔大全</a>
+    </nav>
+  </aside>
+
+  <article class="doc-body">
+    <h1>新手指南</h1>
+    <p class="lead">从添加服务器到拥有第一块领地，大约只需要十分钟。</p>
+
+    <h2 id="prepare">进服前的准备</h2>
+    <p><strong>游戏版本。</strong>服务器运行在 Java 版 26.3，26.1 与 26.2 的客户端也可以直接进入。推荐使用 26.3，菜单和贴图的显示效果最完整。</p>
+    <p><strong>服务器地址。</strong><code>mc31.rhymc.com:35003</code>。在「多人游戏」中点击「添加服务器」，把它填进地址栏即可。</p>
+    <p><strong>资源包。</strong>第一次进入时游戏会询问是否加载服务器资源包，请选择「是」。自定义物品、家具和菜单都依赖它显示。如果之前拒绝过，可以在服务器列表里选中本服，点「编辑」，把「服务器资源包」改为「启用」。</p>
+    <p><strong>账号。</strong>正版账号与离线账号都可以进入。</p>
+
+    <h2 id="first-day">第一天做什么</h2>
+    <ol>
+      <li><strong>签到。</strong>输入 <code>/signin</code>，每天固定获得一个「每日快递」和 100 霞珀。连续签到 3 天奖励翻倍，连续 7 天还有额外实物奖励。</li>
+      <li><strong>开快递箱。</strong>每日快递能开出食物、材料、保险券和附魔之瓶，还有小概率开出纸板鞘翅。</li>
+      <li><strong>打开主菜单。</strong>输入 <code>/main</code>，签到、传送、任务、邮箱、保险这些常用功能都在里面。</li>
+      <li><strong>去家园。</strong>在传送菜单里选择家园，找一块喜欢的地方。</li>
+    </ol>
+    <div class="callout"><b>提示：</b>刚进服时你身处主城。主城是公共区域，不能随意建造，请通过传送菜单前往家园再开始盖房子。</div>
+
+    <h2 id="home">安家与领地</h2>
+    <p>家园是一个长期保留的生存世界，不会定期重置，可以放心建设。为了避免别人的建筑被误改，请用<strong>领地</strong>把自己的家保护起来：</p>
+    <ul>
+      <li>用领地工具分别选定两个对角位置，圈出一个长方体范围。</li>
+      <li>创建领地后，其他人无法修改其中的方块，也无法打开箱子、门等容器。</li>
+      <li>可以邀请朋友加入领地，一起建设。</li>
+    </ul>
+    <p>服务器还会记录每一个方块的改动历史。如果建筑被破坏或误删，可以联系管理员申请回滚。</p>
+
+    <h2 id="money">赚取霞珀</h2>
+    <p>霞珀是服务器里通用的货币，晋升权限、购买保险和家具都要用到它。前期最稳定的几种来源：</p>
+    <table>
+      <thead><tr><th scope="col">途径</th><th scope="col">说明</th></tr></thead>
+      <tbody>
+        <tr><td>每日签到</td><td>固定 100 霞珀，外加一个快递箱。</td></tr>
+        <tr><td>每日任务</td><td>每天可以接 3 个，完成后获得奖励，还能在任务商店兑换物品。</td></tr>
+        <tr><td>回收商店</td><td>把挖到、钓到、种出来的多余物品卖给主城的回收商店。</td></tr>
+        <tr><td>探索冒险</td><td>在资源世界击杀遗迹精英怪有机会获得实体霞珀。</td></tr>
+      </tbody>
+    </table>
+    <p>背包里的实体霞珀可以在主城的银行里一键兑换成账户余额，1 个实体霞珀兑换 100 霞珀。更详细的内容见<a href="systems.html#economy">系统详解 · 经济</a>。</p>
+
+    <h2 id="death">死亡与保险</h2>
+    <table>
+      <thead><tr><th scope="col">区域</th><th scope="col">死亡后</th></tr></thead>
+      <tbody>
+        <tr><td>主城、家园</td><td>物品不会掉落。</td></tr>
+        <tr><td>资源世界</td><td>物品会掉落，除非持有保险。</td></tr>
+      </tbody>
+    </table>
+    <p>保险可以在主菜单里购买：<strong>单次保险 50 霞珀</strong>，最多持有 99 次；<strong>包日保险 500 霞珀</strong>，24 小时内不限次数。死亡时会自动消耗，先扣包日，再扣次数。去资源世界探险之前，建议先买好保险。</p>
+
+    <h2 id="next">接下来玩什么</h2>
+    <ul>
+      <li><strong>提升生活技能。</strong>挖矿、农业、钓鱼等 11 项技能会随着日常活动升级，解锁被动能力和主动技。</li>
+      <li><strong>下程序化地牢。</strong>每次进入都会重新生成，可以单人，也可以最多 4 人组队。</li>
+      <li><strong>开一家超市。</strong>圈一块地、放一张收银台，接待顾客赚客流量。</li>
+      <li><strong>挑战劫掠者哨点。</strong>每天全服播报 3 次，带一颗绿宝石就能开启。</li>
+    </ul>
+    <p>每一项的规则都在<a href="systems.html">系统详解</a>里。</p>
+
+    <h2 id="help">遇到问题</h2>
+    <p>游戏里的问题可以加入交流群 <strong>QQ 839663702</strong> 反馈，也可以使用游戏内的反馈功能提交建议。反馈被采纳后会获得奖励。</p>
+
+    <div class="pager">
+      <a class="btn btn-ghost" href="index.html">← 返回首页</a>
+      <a class="btn" href="systems.html">系统详解 →</a>
+    </div>
+  </article>
+</div>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a class="brand" href="index.html"><img src="logo.png" alt="" width="28" height="28"><span style="font-size:15px">Bright Sky</span></a>
+    <nav aria-label="页脚导航">
+      <a href="guide.html">新手指南</a>
+      <a href="systems.html">系统详解</a>
+      <a href="commands.html">指令速查</a>
+      <a href="enchants/">附魔大全</a>
+      <a href="https://github.com/leafpaper47/BrightSky" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <span class="copy">交流群 QQ 839663702 · 非官方站点，与 Mojang、Microsoft 无关联</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

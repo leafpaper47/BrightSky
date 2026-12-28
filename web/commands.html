@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>指令速查 · Bright Sky</title>
+<meta name="description" content="Bright Sky 玩家常用指令速查：主菜单、传送、签到、任务、快递箱、超市经营、地牢、劫掠者哨点与配方查询。">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="" width="36" height="36">
+      <span>Bright Sky<small>官网 · 文档</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    <nav class="nav-links" id="navLinks" aria-label="站内导航">
+      <a href="index.html">首页</a>
+      <a href="guide.html">新手指南</a>
+      <a href="systems.html">系统详解</a>
+      <a href="commands.html" aria-current="page">指令速查</a>
+      <a href="enchants/">附魔大全</a>
+      <a class="btn btn-gold btn-sm nav-cta" href="index.html#join">加入服务器</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap doc">
+  <aside class="doc-side">
+    <h4>本页目录</h4>
+    <nav aria-label="页内目录">
+      <a href="#basic">常用</a>
+      <a href="#daily">每日</a>
+      <a href="#supermarket">超市经营</a>
+      <a href="#dungeon">地牢与哨点</a>
+      <a href="#tools">查询工具</a>
+    </nav>
+    <div class="sep"></div>
+    <h4>其他文档</h4>
+    <nav aria-label="其他文档">
+      <a href="guide.html">新手指南</a>
+      <a href="systems.html">系统详解</a>
+      <a href="enchants/">附魔大全</a>
+    </nav>
+  </aside>
+
+  <article class="doc-body">
+    <h1>指令速查</h1>
+    <p class="lead">记不住指令也没关系，大部分功能都能从主菜单里点出来。</p>
+
+    <h2 id="basic">常用</h2>
+    <table>
+      <thead><tr><th scope="col">指令</th><th scope="col">作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>/main</code></td><td>打开主菜单。<code>/菜单</code> 和 <code>/主菜单</code> 效果相同，手持「面包机」右键也可以打开。</td></tr>
+        <tr><td><code>/rtp</code></td><td>打开传送菜单，前往家园、资源世界或活动世界。</td></tr>
+        <tr><td><code>/fui</code></td><td>打开玩家中心，查看角色信息、钱包和在线玩家。</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="daily">每日</h2>
+    <table>
+      <thead><tr><th scope="col">指令</th><th scope="col">作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>/signin</code></td><td>每日签到，领取快递箱和霞珀，也可以补签。</td></tr>
+        <tr><td><code>/quest daily menu</code></td><td>打开每日任务菜单，接取、放弃和领取任务。</td></tr>
+        <tr><td><code>/crate preview 每日快递</code></td><td>预览每日快递箱的奖池。</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="supermarket">超市经营</h2>
+    <p>手持「面包机」右键，或输入 <code>/supermarket</code>，可以用图形菜单完成大部分操作。下面是对应的指令。</p>
+    <table>
+      <thead><tr><th scope="col">指令</th><th scope="col">作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>/spmk 圈地工具</code></td><td>领取圈地工具，左键和右键选定店铺范围的两个对角。</td></tr>
+        <tr><td><code>/spmk 创建商店 &lt;店名&gt;</code></td><td>在选好的范围里创建店铺。</td></tr>
+        <tr><td><code>/spmk 开店</code></td><td>开始营业，接待顾客。</td></tr>
+        <tr><td><code>/spmk 关店</code></td><td>停止营业。</td></tr>
+        <tr><td><code>/spmk 交租</code></td><td>缴纳今日房租。</td></tr>
+        <tr><td><code>/spmk 出货单</code></td><td>指定这家店要卖的商品。需要站在自己的店铺范围内。</td></tr>
+        <tr><td><code>/spmk info</code></td><td>查看当前店铺的等级、租金和经营信息。</td></tr>
+        <tr><td><code>/spmk 面板</code></td><td>打开管理面板，查看自己经营或参与的所有店铺，以及奖励兑换。</td></tr>
+        <tr><td><code>/spmk 邀请店员 &lt;玩家&gt;</code></td><td>邀请一位玩家成为当前店铺的店员。</td></tr>
+        <tr><td><code>/spmk 移除店员 &lt;玩家&gt;</code></td><td>移除一位店员。</td></tr>
+        <tr><td><code>/spmk 改名 &lt;新店名&gt;</code></td><td>给当前店铺改名。</td></tr>
+        <tr><td><code>/spmk 接受邀请</code></td><td>接受别人发来的店员邀请。<code>/spmk 拒绝邀请</code> 可以拒绝。</td></tr>
+        <tr><td><code>/spmk 统计</code></td><td>查看客流与店铺展示统计。</td></tr>
+        <tr><td><code>/spmk 货架</code></td><td>检查店铺里的货架是否被正确识别。</td></tr>
+        <tr><td><code>/spmk 删除商店 &lt;店名&gt;</code></td><td>删除一家店铺，并解除范围内的方块保护。</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="dungeon">地牢与哨点</h2>
+    <table>
+      <thead><tr><th scope="col">指令</th><th scope="col">作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>/dungeon menu</code></td><td>打开地牢菜单。</td></tr>
+        <tr><td><code>/dungeon party</code></td><td>组队，最多 4 人。</td></tr>
+        <tr><td><code>/dungeon status</code></td><td>查看当前副本的进度。</td></tr>
+        <tr><td><code>/dungeon leave</code></td><td>离开当前副本。</td></tr>
+        <tr><td><code>/dungeon rewards</code></td><td>领取地牢奖励。</td></tr>
+        <tr><td><code>/outpost list</code></td><td>查看今天劫掠者哨点的刷新情况和坐标。</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="tools">查询工具</h2>
+    <table>
+      <thead><tr><th scope="col">指令</th><th scope="col">作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>/alcebook</code></td><td>打开配方查询，查看服务器里一千多种合成配方。</td></tr>
+      </tbody>
+    </table>
+    <p>全部附魔与技能的数值可以在本站的<a href="enchants/">附魔大全</a>里查询。领地、传送点等指令以游戏内的帮助信息为准。</p>
+
+    <div class="pager">
+      <a class="btn btn-ghost" href="systems.html">← 系统详解</a>
+      <a class="btn" href="enchants/">附魔大全 →</a>
+    </div>
+  </article>
+</div>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a class="brand" href="index.html"><img src="logo.png" alt="" width="28" height="28"><span style="font-size:15px">Bright Sky</span></a>
+    <nav aria-label="页脚导航">
+      <a href="guide.html">新手指南</a>
+      <a href="systems.html">系统详解</a>
+      <a href="commands.html">指令速查</a>
+      <a href="enchants/">附魔大全</a>
+      <a href="https://github.com/leafpaper47/BrightSky" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <span class="copy">交流群 QQ 839663702 · 非官方站点，与 Mojang、Microsoft 无关联</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
