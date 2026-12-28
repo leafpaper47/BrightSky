@@ -62,7 +62,7 @@ hr { border: 0; border-top: 1px solid var(--line-soft); margin: 32px 0; }
 .nav-in { display: flex; align-items: center; gap: 24px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 12px; color: #fff; font-weight: 800; font-size: 18px; letter-spacing: .02em; }
 .brand:hover { color: #fff; }
-.brand img { width: 36px; height: 36px; image-rendering: pixelated; }
+.brand img { width: 36px; height: 36px; border-radius: 8px; }
 .brand small { display: block; font-size: 11px; font-weight: 500; color: var(--sky); line-height: 1.2; letter-spacing: .12em; }
 .nav-links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .nav-links a { padding: 8px 14px; border-radius: 4px; color: var(--ink); font-size: 15px; font-weight: 500; }
