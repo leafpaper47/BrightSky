@@ -12,6 +12,26 @@
     });
   }
 
+  // 进入视口时渐显，提升长页面浏览节奏
+  var reveal = document.querySelectorAll('.section, .doc-body > h2, .doc-body > h3, .doc-body > table, .doc-body > ul, .doc-body > ol, .card, .step, .panel, .faq details');
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .08 });
+    Array.prototype.forEach.call(reveal, function (el, i) {
+      el.classList.add('js-reveal');
+      el.style.transitionDelay = Math.min(i % 6, 5) * 45 + 'ms';
+      observer.observe(el);
+    });
+  } else {
+    Array.prototype.forEach.call(reveal, function (el) { el.classList.add('is-visible'); });
+  }
+
   // 一键复制（服务器地址等，页面上可以有多个）
   function fallbackCopy(text) {
     var ta = document.createElement('textarea');
