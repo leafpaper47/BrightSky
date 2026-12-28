@@ -58,86 +58,83 @@
     </div>
 
     <aside class="hero-panel">
-      <div class="hero-panel-label">WORLD MAP / BRIGHT SKY NETWORK</div>
+      <div class="hero-panel-label">BRIGHT SKY MAP BOOK · 四个世界</div>
       <div class="hero-panel-title">一条路线，四种心情</div>
       <div class="network-route" aria-label="四个子服网络路线">
-        <a class="network-node is-main" href="#servers"><span class="node-dot"></span><b>主城</b><small>认识这个世界</small></a>
+        <a class="network-node is-main" href="#servers"><span class="node-dot"></span><b>主城</b><small>认识世界</small></a>
         <span class="route-line" aria-hidden="true"></span>
-        <a class="network-node" href="#servers"><span class="node-dot"></span><b>家园</b><small>住下来、做生活</small></a>
+        <a class="network-node" href="#servers"><span class="node-dot"></span><b>家园</b><small>住下来</small></a>
         <span class="route-line" aria-hidden="true"></span>
-        <a class="network-node" href="#servers"><span class="node-dot"></span><b>资源</b><small>出发去冒险</small></a>
+        <a class="network-node" href="#servers"><span class="node-dot"></span><b>资源</b><small>去冒险</small></a>
         <span class="route-line" aria-hidden="true"></span>
-        <a class="network-node" href="#servers"><span class="node-dot"></span><b>活动</b><small>偶尔换个玩法</small></a>
+        <a class="network-node" href="#servers"><span class="node-dot"></span><b>活动</b><small>换玩法</small></a>
       </div>
-      <div class="panel-readout"><span>当前网络</span><strong>Bright Sky / ONLINE</strong></div>
-      <a class="btn btn-ghost btn-sm" href="#servers" style="margin-top:16px">查看四个子服 →</a>
+      <div class="panel-readout"><span>世界网络状态</span><strong>Bright Sky / ONLINE</strong></div>
+      <a class="btn btn-ghost btn-sm" href="#servers" style="margin-top:16px">展开世界地图 →</a>
     </aside>
   </div>
 
-  <!-- 像素风黄昏场景（纯 SVG，无外部资源） -->
-  <div class="hero-scene" aria-hidden="true">
+  <!-- 地图画册式像素场景 -->
+  <div class="hero-map" aria-hidden="true">
     <svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" role="presentation" focusable="false">
-      <!-- 星星 -->
-      <g fill="#d6f3f8">
-        <rect x="24" y="14" width="2" height="2" opacity=".85"/><rect x="70" y="30" width="2" height="2" opacity=".5"/>
-        <rect x="118" y="10" width="2" height="2" opacity=".7"/><rect x="150" y="40" width="2" height="2" opacity=".45"/>
-        <rect x="206" y="16" width="2" height="2" opacity=".6"/><rect x="256" y="52" width="2" height="2" opacity=".5"/>
-        <rect x="262" y="8" width="2" height="2" opacity=".8"/>
+      <rect width="320" height="120" fill="#a9dcf4"/>
+      <g fill="#fff3c4">
+        <rect x="274" y="10" width="18" height="18"/>
       </g>
-      <!-- 太阳 -->
-      <g fill="#ffe08f">
-        <rect x="290" y="18" width="12" height="4"/><rect x="286" y="22" width="20" height="4"/>
-        <rect x="282" y="26" width="28" height="12"/><rect x="286" y="38" width="20" height="4"/><rect x="290" y="42" width="12" height="4"/>
+      <g fill="#ffffff" opacity=".8">
+        <rect x="38" y="16" width="26" height="6"/><rect x="46" y="10" width="14" height="6"/><rect x="146" y="22" width="20" height="5"/>
       </g>
-      <g fill="#ffe08f" opacity=".18">
-        <rect x="278" y="14" width="36" height="36"/>
-      </g>
-      <!-- 云 -->
-      <g fill="#9ed8ff" opacity=".16">
-        <rect x="176" y="24" width="28" height="4"/><rect x="184" y="20" width="12" height="4"/><rect x="192" y="28" width="16" height="4"/>
-        <rect x="46" y="42" width="24" height="4"/><rect x="54" y="38" width="10" height="4"/>
-      </g>
-      <!-- 远山 -->
-      <polygon points="0,96 0,66 12,66 12,58 24,58 24,50 36,50 36,58 48,58 48,70 60,70 60,82 72,82 72,96" fill="#182f4c"/>
-      <rect x="24" y="50" width="12" height="6" fill="#2c4b70"/>
-      <polygon points="84,96 84,78 100,78 100,70 112,70 112,62 124,62 124,70 136,70 136,80 148,80 148,90 160,90 160,96" fill="#1b3654"/>
-      <polygon points="150,96 150,84 166,84 166,76 178,76 178,70 190,70 190,80 202,80 202,88 214,88 214,96" fill="#182f4c"/>
-      <polygon points="196,96 196,80 210,80 210,72 222,72 222,66 234,66 234,74 246,74 246,84 258,84 258,96" fill="#1b3654"/>
-      <!-- 近丘 -->
-      <polygon points="0,96 0,88 40,88 40,92 90,92 90,86 130,86 130,92 200,92 200,88 320,88 320,96" fill="#1d4638"/>
-      <!-- 树 -->
+      <polygon points="0,112 0,78 20,78 20,70 40,70 40,84 62,84 62,112" fill="#6c9f74"/>
+      <polygon points="70,112 70,82 94,82 94,72 114,72 114,84 138,84 138,112" fill="#5f9467"/>
+      <polygon points="140,112 140,76 158,76 158,64 176,64 176,52 194,52 194,64 212,64 212,80 238,80 238,112" fill="#4f8f45"/>
+      <polygon points="230,112 230,86 252,86 252,74 272,74 272,62 290,62 290,74 308,74 308,86 320,86 320,112" fill="#69a85f"/>
+      <rect x="0" y="104" width="320" height="16" fill="#4f8f45"/>
+      <rect x="0" y="104" width="320" height="3" fill="#7cbd59"/>
+      <rect x="0" y="112" width="320" height="8" fill="#5a3d26"/>
+      <rect x="0" y="94" width="320" height="10" fill="#8bcbe5" opacity=".8"/>
+      <!-- 主城城堡 -->
       <g>
-        <rect x="40" y="84" width="4" height="12" fill="#5a3d26"/>
-        <rect x="32" y="72" width="20" height="12" fill="#3f8f3a"/><rect x="36" y="68" width="12" height="4" fill="#4fa848"/>
-        <rect x="122" y="82" width="4" height="14" fill="#5a3d26"/>
-        <rect x="114" y="72" width="20" height="10" fill="#3f8f3a"/><rect x="118" y="68" width="12" height="4" fill="#4fa848"/>
-        <rect x="178" y="84" width="4" height="12" fill="#5a3d26"/>
-        <rect x="172" y="76" width="16" height="8" fill="#3f8f3a"/><rect x="176" y="72" width="8" height="4" fill="#4fa848"/>
+        <rect x="25" y="78" width="30" height="26" fill="#c9b28b"/>
+        <rect x="20" y="70" width="10" height="14" fill="#b29a75"/>
+        <rect x="50" y="70" width="10" height="14" fill="#b29a75"/>
+        <rect x="33" y="68" width="14" height="12" fill="#ddc9a2"/>
+        <rect x="35" y="82" width="10" height="14" fill="#5a3d26"/>
+        <rect x="36" y="80" width="8" height="3" fill="#3f2a18"/>
       </g>
-      <!-- 小屋 -->
+      <!-- 家园小屋 -->
       <g>
-        <rect x="244" y="70" width="16" height="4" fill="#8f4635"/>
-        <rect x="240" y="74" width="24" height="4" fill="#a8563f"/>
-        <rect x="236" y="78" width="32" height="4" fill="#a8563f"/>
-        <rect x="232" y="82" width="40" height="14" fill="#b9a38a"/>
-        <rect x="232" y="82" width="40" height="2" fill="#8f7a63"/>
-        <rect x="248" y="86" width="8" height="10" fill="#5a3d26"/>
-        <rect x="238" y="86" width="6" height="6" fill="#ffe08f"/>
-        <rect x="260" y="86" width="6" height="6" fill="#ffe08f"/>
+        <rect x="90" y="84" width="28" height="20" fill="#d9b98f"/>
+        <polygon points="84,86 104,74 124,86" fill="#a8563f"/>
+        <rect x="99" y="92" width="9" height="12" fill="#5a3d26"/>
+        <rect x="86" y="90" width="8" height="7" fill="#ffe08f"/>
       </g>
-      <!-- 地面 -->
-      <rect x="0" y="96" width="320" height="6" fill="#5fae43"/>
-      <rect x="0" y="96" width="320" height="2" fill="#82d45c"/>
-      <rect x="0" y="102" width="320" height="18" fill="#6b4a2f"/>
-      <g fill="#5a3d26">
-        <rect x="20" y="106" width="6" height="3"/><rect x="76" y="110" width="8" height="3"/><rect x="128" y="106" width="5" height="3"/>
-        <rect x="160" y="113" width="7" height="3"/><rect x="210" y="107" width="6" height="3"/><rect x="268" y="111" width="8" height="3"/><rect x="300" y="106" width="5" height="3"/>
+      <!-- 资源矿井 -->
+      <g>
+        <rect x="158" y="86" width="34" height="18" fill="#657778"/>
+        <rect x="154" y="80" width="8" height="24" fill="#4b5b5c"/>
+        <rect x="188" y="80" width="8" height="24" fill="#4b5b5c"/>
+        <rect x="162" y="82" width="26" height="4" fill="#b28a54"/>
+        <rect x="172" y="96" width="8" height="8" fill="#30352f"/>
+      </g>
+      <!-- 活动帐篷 -->
+      <g>
+        <polygon points="244,102 262,78 280,102" fill="#e2a733"/>
+        <rect x="248" y="102" width="28" height="4" fill="#8f5d1e"/>
+        <rect x="258" y="92" width="8" height="10" fill="#5a3d26"/>
+        <rect x="266" y="84" width="3" height="18" fill="#5a3d26"/>
+        <rect x="269" y="82" width="8" height="5" fill="#c24b3d"/>
+      </g>
+      <!-- 路线 -->
+      <path d="M40 110 C70 100 80 100 104 110 S145 100 174 110 S215 100 260 110 S295 100 318 108" fill="none" stroke="#f7f4e8" stroke-width="2" stroke-dasharray="4 3"/>
+      <g fill="#25281f">
+        <rect x="39" y="107" width="4" height="4"/><rect x="100" y="107" width="4" height="4"/><rect x="170" y="107" width="4" height="4"/><rect x="256" y="107" width="4" height="4"/>
       </g>
     </svg>
   </div>
 </section>
 
 <!-- 数据 -->
+
 <section class="section">
   <div class="wrap">
     <div class="stats">
@@ -209,81 +206,63 @@
 <!-- 特色玩法 -->
 <section class="section" id="features">
   <div class="wrap">
-    <div class="sec-head center">
-      <div class="kicker">Features</div>
+    <div class="sec-head">
+      <div class="kicker">玩法地图</div>
       <h2>在这里可以做什么</h2>
       <p>每一套系统都能单独玩很久，也可以串成属于你自己的节奏。</p>
     </div>
-    <div class="grid grid-3">
-
-      <article class="card">
-        <span class="num">01</span>
-        <h3>经营一家超市</h3>
-        <p>圈一块地、放一张收银台，就能开张。14 种店型任选，接待顾客完成订单赚取客流量，再升级店面、雇店员。偶尔还会遇到乞丐、小偷和突发新闻。</p>
-        <a class="card-link" href="systems.html#supermarket">了解超市经营 →</a>
-      </article>
-
-      <article class="card">
-        <span class="num">02</span>
-        <h3>程序化地牢</h3>
-        <p>每次进入都会重新拼装房间的副本，带上最多 9 件装备，单人或组队最多 4 人。一路战斗到守望者圣所，击败镇守的 Boss。</p>
-        <a class="card-link" href="systems.html#dungeon">了解地牢 →</a>
-      </article>
-
-      <article class="card">
-        <span class="num">03</span>
-        <h3>劫掠者临时哨点</h3>
-        <p>每天随机出现 3 次，全服播报坐标。带上一颗绿宝石开启进攻，清空五个阶段的劫掠者后才能攻击哨点本体——小心它把你震飞。</p>
-        <a class="card-link" href="systems.html#outpost">了解哨点 →</a>
-      </article>
-
-      <article class="card">
-        <span class="num">04</span>
-        <h3>11 项生活技能</h3>
-        <p>农业、采集、挖矿、钓鱼、弓术、格斗……每项最高 100 级。升级会解锁被动能力和一个法力主动技，还能在排行榜上和别人比一比。</p>
-        <a class="card-link" href="systems.html#skills">了解技能 →</a>
-      </article>
-
-      <article class="card">
-        <span class="num">05</span>
-        <h3>钓鱼与收藏</h3>
-        <p>约 90 种鱼、6 种钓竿、13 种鱼饵。不同的「香」能把对应时段的鱼钓上来，鱼获自动收进渔袋，还能参加钓鱼比赛。</p>
-        <a class="card-link" href="systems.html#fishing">了解钓鱼 →</a>
-      </article>
-
-      <article class="card">
-        <span class="num">06</span>
-        <h3>信仰与神灵</h3>
-        <p>从 10 位神灵中选择你的信仰，献上供品换取加成。从司长生到飞天意面神教，总有一位适合你。</p>
-        <a class="card-link" href="systems.html#faith">了解信仰 →</a>
-      </article>
-
-      <article class="card">
-        <span class="num">07</span>
-        <h3>烹饪与酿酒</h3>
-        <p>灶台、砧板、厨具架一应俱全。种出来的作物可以做成一顿正餐，也能放进橡木桶慢慢酿成一坛酒。</p>
-        <a class="card-link" href="systems.html#cooking">了解烹饪 →</a>
-      </article>
-
-      <article class="card">
-        <span class="num">08</span>
-        <h3>遗迹探索</h3>
-        <p>资源世界里散落着遗迹结构，普通、优秀、稀有、史诗、传奇五档怪物守着战利品。掉落按玩家独立结算，一起打也不用抢。</p>
-        <a class="card-link" href="systems.html#relics">了解遗迹 →</a>
-      </article>
-
-      <article class="card">
-        <span class="num">09</span>
-        <h3>附魔与装备</h3>
-        <p>253 项附魔与技能可以查询：按名称搜索，或者按装备反查能附什么，点开查看完整数值。</p>
-        <a class="card-link" href="enchants/">打开附魔大全 →</a>
-      </article>
-
+    <div class="feature-list">
+      <div class="feature-row">
+        <span class="feature-tag">经营</span>
+        <div><h3>经营一家超市</h3><p>圈一块地、放一张收银台，就能开张。14 种店型任选，接待顾客完成订单赚取客流量，再升级店面、雇店员。</p></div>
+        <a href="systems.html#supermarket">了解超市 →</a>
+      </div>
+      <div class="feature-row">
+        <span class="feature-tag">冒险</span>
+        <div><h3>程序化地牢</h3><p>每次进入都会重新拼装房间的副本。带上最多 9 件装备，单人或组队最多 4 人，击败守望者圣所的 Boss。</p></div>
+        <a href="systems.html#dungeon">了解地牢 →</a>
+      </div>
+      <div class="feature-row">
+        <span class="feature-tag">事件</span>
+        <div><h3>劫掠者临时哨点</h3><p>每天随机出现 3 次，全服播报坐标。带上一颗绿宝石开启进攻，清空五个阶段后才能攻击本体。</p></div>
+        <a href="systems.html#outpost">了解哨点 →</a>
+      </div>
+      <div class="feature-row">
+        <span class="feature-tag">成长</span>
+        <div><h3>11 项生活技能</h3><p>农业、采集、挖矿、钓鱼、弓术、格斗……每项最高 100 级，升级解锁被动能力和一个法力主动技。</p></div>
+        <a href="systems.html#skills">了解技能 →</a>
+      </div>
+      <div class="feature-row">
+        <span class="feature-tag">生活</span>
+        <div><h3>钓鱼与收藏</h3><p>约 90 种鱼、6 种钓竿、13 种鱼饵。不同的「香」能把对应时段的鱼钓上来，鱼获自动收进渔袋。</p></div>
+        <a href="systems.html#fishing">了解钓鱼 →</a>
+      </div>
+      <div class="feature-row">
+        <span class="feature-tag">世界</span>
+        <div><h3>信仰与神灵</h3><p>从 10 位神灵中选择你的信仰，献上供品换取加成。从司长生到飞天意面神教，总有一位适合你。</p></div>
+        <a href="systems.html#faith">了解信仰 →</a>
+      </div>
+      <div class="feature-row">
+        <span class="feature-tag">制作</span>
+        <div><h3>烹饪与酿酒</h3><p>灶台、砧板、厨具架一应俱全。种出来的作物可以做成一顿正餐，也能放进橡木桶慢慢酿成一坛酒。</p></div>
+        <a href="systems.html#cooking">了解烹饪 →</a>
+      </div>
+      <div class="feature-row">
+        <span class="feature-tag">探索</span>
+        <div><h3>遗迹探索</h3><p>资源世界里散落着遗迹结构，普通、优秀、稀有、史诗、传奇五档怪物守着战利品，掉落按玩家独立结算。</p></div>
+        <a href="systems.html#relics">了解遗迹 →</a>
+      </div>
+      <div class="feature-row">
+        <span class="feature-tag">收集</span>
+        <div><h3>附魔与装备</h3><p>253 项附魔与技能可以查询：按名称搜索，或者按装备反查能附什么，点开查看完整数值。</p></div>
+        <a href="enchants/">打开附魔大全 →</a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- 新玩家三步 -->
+
 <section class="section alt" id="start">
   <div class="wrap">
     <div class="sec-head">
@@ -357,44 +336,33 @@
 <section class="section alt" id="docs">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker">Documentation</div>
+      <div class="kicker">玩家手册</div>
       <h2>玩家文档</h2>
       <p>游戏里的主菜单点「维基」就会来到这里。</p>
     </div>
     <div class="grid grid-2">
       <a class="card doc-card" href="guide.html">
-        <svg class="px" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="8" height="8" fill="#b9a38a"/><rect x="1" y="1" width="8" height="1" fill="#d8c7a8"/><rect x="2" y="3" width="6" height="1" fill="#5a3d26"/><rect x="2" y="5" width="6" height="1" fill="#5a3d26"/><rect x="2" y="7" width="4" height="1" fill="#5a3d26"/></svg>
-        <div>
-          <h3>新手指南</h3>
-          <p>进服前的准备、第一天该做什么、死亡与保险、常见问题。</p>
-        </div>
+        <span class="doc-icon" aria-hidden="true">指</span>
+        <div><h3>新手指南</h3><p>进服前的准备、第一天该做什么、死亡与保险、常见问题。</p></div>
       </a>
       <a class="card doc-card" href="systems.html">
-        <svg class="px" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="4" height="4" fill="#90e1ec"/><rect x="5" y="1" width="4" height="4" fill="#ffe08f"/><rect x="1" y="5" width="4" height="4" fill="#6fbf4a"/><rect x="5" y="5" width="4" height="4" fill="#9ed8ff"/></svg>
-        <div>
-          <h3>系统详解</h3>
-          <p>经济、技能、任务、信仰、钓鱼、超市、地牢、哨点等每个系统的规则与数值。</p>
-        </div>
+        <span class="doc-icon" aria-hidden="true">系</span>
+        <div><h3>系统详解</h3><p>经济、技能、任务、信仰、钓鱼、超市、地牢、哨点等每个系统的规则与数值。</p></div>
       </a>
       <a class="card doc-card" href="commands.html">
-        <svg class="px" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="2" width="8" height="6" fill="#1a2a45"/><rect x="2" y="4" width="1" height="1" fill="#90e1ec"/><rect x="3" y="5" width="1" height="1" fill="#90e1ec"/><rect x="5" y="4" width="3" height="1" fill="#ffe08f"/><rect x="5" y="6" width="2" height="1" fill="#9fb0c0"/></svg>
-        <div>
-          <h3>指令速查</h3>
-          <p>玩家常用的指令一览，按场景分类。</p>
-        </div>
+        <span class="doc-icon" aria-hidden="true">令</span>
+        <div><h3>指令速查</h3><p>玩家常用的指令一览，按场景分类。</p></div>
       </a>
       <a class="card doc-card" href="enchants/">
-        <svg class="px" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="2" height="6" fill="#9ed8ff"/><rect x="3" y="2" width="4" height="2" fill="#cfeef5"/><rect x="4" y="7" width="2" height="2" fill="#ffe08f"/><rect x="2" y="3" width="1" height="1" fill="#fff"/><rect x="7" y="5" width="1" height="1" fill="#fff"/></svg>
-        <div>
-          <h3>附魔大全</h3>
-          <p>253 项附魔与技能，支持搜索与按装备反查。</p>
-        </div>
+        <span class="doc-icon" aria-hidden="true">魔</span>
+        <div><h3>附魔大全</h3><p>253 项附魔与技能，支持搜索与按装备反查。</p></div>
       </a>
     </div>
   </div>
 </section>
 
 <!-- 常见问题 -->
+
 <section class="section" id="faq">
   <div class="wrap">
     <div class="sec-head center">
