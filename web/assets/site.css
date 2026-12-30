@@ -263,4 +263,109 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .nav { background: var(--bg); }
+}/* ===== Lucian UX/UI Prompt 移植组件 · MIT License (c) 2026 Seokwoooo =====
+   #008 Copy button that turns into a check
+   #044 FAQ accordion
+   #039 Sliding pill tabs
+   主题 tokens 映射到 Bright Sky 的 HIG 配色；间距按 4px 基准序列适配。 */
+:root {
+  --ux-page: var(--bg);
+  --ux-surface: var(--bg);
+  --ux-surface-2: var(--bg-alt);
+  --ux-surface-3: var(--line);
+  --ux-ink: var(--text);
+  --ux-ink-2: var(--muted);
+  --ux-ink-3: var(--muted);
+  --ux-line: var(--line);
+  --ux-line-2: var(--border);
+  --ux-accent: var(--brand);
+  --ux-accent-2: var(--brand);
+  --ux-accent-soft: var(--bg-alt);
+  --ux-accent-ink: var(--bg);
+  --ux-mint: var(--brand);
+  --ux-warn: var(--warning);
+  --ux-danger: var(--warning);
+  --ux-shadow: rgba(0, 0, 0, 0.08);
+  --ux-shadow-strong: rgba(0, 0, 0, 0.12);
+  --ux-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ux-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+.ux, .ux *, .ux *::before, .ux *::after { box-sizing: border-box; }
+.ux { font-family: var(--font); color: var(--ux-ink); -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; -webkit-tap-highlight-color: transparent; word-break: keep-all; overflow-wrap: break-word; }
+.ux :is(button, input, textarea, select) { font: inherit; color: inherit; }
+.ux button { cursor: pointer; }
+.ux :focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 3px; }
+.ux [hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ux, .ux *, .ux *::before, .ux *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+/* #008 Copy button that turns into a check */
+.hero-actions .u008 { width: 340px; max-width: 100%; }
+.cta .u008 { width: 340px; max-width: 100%; }
+.u008 { position: relative; display: flex; flex-direction: column; gap: 8px; font-family: var(--font); color: var(--ux-ink); }
+.u008-box { position: relative; display: flex; align-items: center; width: 100%; min-height: 64px; padding: 8px 8px 8px 16px; border-radius: 16px; background: var(--ux-surface); box-shadow: 0 0 0 1px var(--ux-line-2); overflow: visible; transition: box-shadow 0.45s var(--ux-ease); }
+.u008-code { position: relative; flex: 1; min-width: 0; overflow: hidden; font-family: var(--mono); font-size: 20px; font-weight: 700; line-height: 1.3; white-space: nowrap; color: var(--ux-ink); }
+.u008-code em { font-style: normal; color: var(--ux-ink-2); margin-right: 8px; user-select: none; }
+.u008-cmd { display: inline-block; }
+.u008-btn { position: relative; flex: none; width: 48px; height: 48px; border: 0; padding: 0; border-radius: 12px; background: var(--ux-surface-2); color: var(--ux-ink-2); display: grid; place-items: center; transition: background-color 0.35s var(--ux-ease), color 0.35s var(--ux-ease), transform 0.45s var(--ux-spring); }
+.u008-btn:hover { background: var(--ux-surface-3); color: var(--ux-ink); }
+.u008-btn:active { transform: scale(0.88); }
+.u008-btn:focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 3px; }
+.u008-btn svg { position: absolute; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity 0.25s var(--ux-ease), transform 0.5s var(--ux-spring); }
+.u008-ok { opacity: 0; transform: scale(0.4) rotate(-30deg); }
+.u008-ok path { stroke-width: 3; stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset 0.4s var(--ux-ease) 0.1s; }
+.u008.is-copied .u008-btn { background: var(--ux-mint); color: var(--ux-accent-ink); }
+.u008.is-copied .u008-cp { opacity: 0; transform: scale(0.4) rotate(30deg); }
+.u008.is-copied .u008-ok { opacity: 1; transform: none; }
+.u008.is-copied .u008-ok path { stroke-dashoffset: 0; }
+.u008.is-copied .u008-box { box-shadow: 0 0 0 2px var(--ux-mint); }
+.u008-tip { position: absolute; right: -4px; top: -48px; padding: 8px 12px; border-radius: 8px; background: var(--ux-accent); color: var(--ux-accent-ink); font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(8px) scale(0.8); transform-origin: 80% 100%; transition: opacity 0.25s var(--ux-ease), transform 0.5s var(--ux-spring); }
+.u008-tip::after { content: ""; position: absolute; right: 16px; bottom: -4px; width: 8px; height: 8px; background: inherit; border-radius: 2px; transform: rotate(45deg); }
+.u008.is-copied .u008-tip { opacity: 1; transform: none; }
+
+/* #044 FAQ accordion */
+.u044 { position: relative; display: flex; flex-direction: column; gap: 8px; }
+.u044-it { position: relative; border-radius: 16px; background: var(--ux-surface); box-shadow: 0 0 0 1px var(--ux-line); transition: background-color 0.4s var(--ux-ease), box-shadow 0.5s var(--ux-ease), transform 0.5s var(--ux-spring); }
+.u044-it.open { box-shadow: 0 0 0 1px var(--ux-line-2), 0 8px 24px -16px var(--ux-shadow-strong); transform: translateY(-2px); }
+.u044-q { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0 16px; border: 0; border-radius: 16px; background: none; font: 600 15px/1.4 var(--font); letter-spacing: 0; color: var(--ux-ink); text-align: left; }
+.u044-q:focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 2px; }
+.u044-n { font-size: 12px; font-weight: 700; color: var(--ux-ink-3); font-variant-numeric: tabular-nums; transition: color 0.3s; }
+.u044-it.open .u044-n { color: var(--ux-accent); }
+.u044-t { flex: 1; }
+.u044-pm { position: relative; width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--ux-surface-2); transition: background-color 0.35s var(--ux-ease), transform 0.45s var(--ux-spring); }
+.u044-q:hover .u044-pm { transform: scale(1.1); }
+.u044-q:active .u044-pm { transform: scale(0.9); }
+.u044-pm::before, .u044-pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; border-radius: 2px; background: var(--ux-ink); transform: translate(-50%, -50%); transition: transform 0.5s var(--ux-spring), background-color 0.3s; }
+.u044-pm::after { transform: translate(-50%, -50%) rotate(90deg); }
+.u044-it.open .u044-pm { background: var(--ux-accent); }
+.u044-it.open .u044-pm::before, .u044-it.open .u044-pm::after { background: var(--ux-page); }
+.u044-it.open .u044-pm::after { transform: translate(-50%, -50%) rotate(180deg); }
+.u044-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ux-ease); }
+.u044-it.open .u044-body { grid-template-rows: 1fr; }
+.u044-body > div { overflow: hidden; min-height: 0; }
+.u044-a { padding: 0 16px 16px 48px; opacity: 0; transform: translateY(-8px); transition: opacity 0.25s var(--ux-ease), transform 0.45s var(--ux-spring); }
+.u044-it.open .u044-a { opacity: 1; transform: none; transition-delay: 0.12s; }
+.u044-a p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ux-ink-2); }
+
+/* #039 Sliding pill tabs */
+.u039 { position: relative; width: 100%; }
+.u039-tabs { position: relative; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--ux-surface); box-shadow: 0 0 0 1px var(--ux-line); overflow: hidden; }
+.u039-pill { position: absolute; left: 0; top: 4px; bottom: 4px; width: var(--w, 0px); border-radius: 999px; background: var(--ux-accent); transform: translateX(var(--x, 4px)); transition: transform 0.5s var(--ux-spring), width 0.5s var(--ux-spring); }
+.u039-tab { position: relative; flex: 1; height: 44px; border: 0; padding: 0 8px; border-radius: 999px; background: none; font: 600 14px var(--font); color: var(--ux-ink-2); white-space: nowrap; transition: color 0.35s var(--ux-ease); }
+.u039-tab[aria-selected="true"] { color: var(--ux-page); }
+.u039-tab:focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 2px; }
+.u039-panel { position: relative; margin-top: 16px; overflow: hidden; border-radius: 16px; }
+.u039-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.u039-row { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 12px; background: var(--ux-surface); box-shadow: 0 0 0 1px var(--ux-line); transition: transform 0.55s var(--ux-spring), opacity 0.35s var(--ux-ease); }
+.u039-art { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--ux-surface-2); color: var(--ux-accent); font-size: 14px; font-weight: 700; border: 1px solid var(--ux-line); }
+.u039-row b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.u039-row small { display: block; margin-top: 4px; font-size: 12px; color: var(--ux-ink-3); }
+.u039-row em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 600; color: var(--ux-ink-3); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+  .hero-actions .u008, .cta .u008 { width: 100%; }
+  .u039-tabs { gap: 4px; }
+  .u039-tab { height: 44px; padding: 0 4px; font-size: 13px; }
+  .u044-a { padding: 0 16px 16px 16px; }
 }

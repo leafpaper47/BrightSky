@@ -1,25 +1,38 @@
-/* Bright Sky 官网 · Apple HIG 约束版交互；无依赖 */
+/* Bright Sky 官网交互
+   Ported Lucian UX/UI Prompt components (MIT License, (c) 2026 Seokwoooo):
+   #008 Copy button that turns into a check — https://lucianlabs.dev/uxui-prompt/#008
+   #039 Sliding pill tabs — https://lucianlabs.dev/uxui-prompt/#039
+   #044 FAQ accordion — https://lucianlabs.dev/uxui-prompt/#044
+*/
 (function () {
   'use strict';
 
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // 移动端导航
   var toggle = document.querySelector('.nav-toggle');
-  var links = document.querySelector('.nav-links');
-  if (toggle && links) {
+  var navLinks = document.querySelector('.nav-links');
+  if (toggle && navLinks) {
     toggle.addEventListener('click', function () {
-      var open = links.classList.toggle('is-open');
+      var open = navLinks.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    links.addEventListener('click', function (event) {
+    navLinks.addEventListener('click', function (event) {
       if (event.target.closest('a')) {
-        links.classList.remove('is-open');
+        navLinks.classList.remove('is-open');
         toggle.setAttribute('aria-expanded', 'false');
       }
     });
   }
 
-  // 复制服务器地址
-  function fallbackCopy(text) {
+  function writeClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text) {
     var area = document.createElement('textarea');
     area.value = text;
     area.setAttribute('readonly', '');
@@ -33,30 +46,158 @@
     return ok;
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (button) {
-    var label = button.querySelector('.copy-label') || button;
-    var original = label.textContent;
+  // #008 Copy button that turns into a check
+  Array.prototype.forEach.call(document.querySelectorAll('.u008'), function (root) {
+    var button = root.querySelector('.u008-btn');
+    var tip = root.querySelector('.u008-tip');
+    if (!button) return;
     var timer = null;
+    button.addEventListener('click', function () {
+      var text = button.getAttribute('data-copy') || (root.querySelector('.u008-cmd') || {}).textContent || '';
+      writeClipboard(text).then(function (ok) {
+        root.classList.remove('is-copied');
+        void root.offsetWidth;
+        root.classList.add('is-copied');
+        if (tip) tip.textContent = ok ? '已复制' : '复制失败';
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          if (root.isConnected) {
+            root.classList.remove('is-copied');
+            if (tip) tip.textContent = '';
+          }
+        }, 1800);
+      });
+    });
+  });
 
-    function finish(ok) {
-      label.textContent = ok ? '已复制 ✓' : '复制失败，请手动复制';
-      button.classList.remove('is-copied');
-      void button.offsetWidth;
-      button.classList.add('is-copied');
-      clearTimeout(timer);
-      timer = setTimeout(function () {
-        label.textContent = original;
-        button.classList.remove('is-copied');
-      }, 1800);
+  // #039 Sliding pill tabs — 四个世界
+  var WORLDS = [
+    { name: '主城', icon: '主', desc: '所有功能的枢纽，也是大家的公共客厅。', items: ['银行、签到与每日回收', '权限晋升、称号与家具商城', '程序化地牢入口'] },
+    { name: '家园', icon: '家', desc: '长期生存的世界，你的家在这里。', items: ['领地保护与方块日志', '生活技能、每日任务、钓鱼', '超市经营与农牧烹饪'] },
+    { name: '资源世界', icon: '资', desc: '主世界、地狱、末地三界，随便挖随便探索。', items: ['随机传送，落地即冒险', '五档遗迹怪物，逐人掉落', '劫掠者临时哨点'] },
+    { name: '活动世界', icon: '活', desc: '不定期开放的小游戏与活动场地。', items: ['狼人杀', '近距离语音', '节日主题活动'] }
+  ];
+
+  Array.prototype.forEach.call(document.querySelectorAll('.u039'), function (root) {
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('.u039-tab'));
+    var pill = root.querySelector('.u039-pill');
+    var panel = root.querySelector('.u039-panel');
+    if (!tabs.length || !pill || !panel) return;
+    var cur = 0;
+    var list = null;
+    var uid = 'u039-' + Math.random().toString(36).slice(2, 7);
+    panel.id = uid;
+    tabs.forEach(function (tab) { tab.setAttribute('aria-controls', uid); });
+
+    function movePill(animate) {
+      var tab = tabs[cur];
+      if (!animate) pill.style.transition = 'none';
+      pill.style.setProperty('--x', tab.offsetLeft + 'px');
+      pill.style.setProperty('--w', tab.offsetWidth + 'px');
+      if (!animate) {
+        void pill.offsetWidth;
+        pill.style.transition = '';
+      }
     }
 
-    button.addEventListener('click', function () {
-      var text = button.getAttribute('data-copy');
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(fallbackCopy(text)); });
+    function make(i) {
+      var world = WORLDS[i];
+      var ul = document.createElement('ul');
+      ul.className = 'u039-list';
+      var rows = ['<li class="u039-row"><span class="u039-art" aria-hidden="true">' + world.icon + '</span><span><b>' + world.name + '</b><small>' + world.desc + '</small></span></li>'];
+      world.items.forEach(function (item) {
+        rows.push('<li class="u039-row"><span class="u039-art" aria-hidden="true">·</span><span><b>' + item + '</b><small>' + world.name + '</small></span></li>');
+      });
+      ul.innerHTML = rows.join('');
+      return ul;
+    }
+
+    function select(i, focus) {
+      if (i === cur && list) return;
+      var dir = i > cur || cur === 0 ? 1 : -1;
+      cur = i;
+      tabs.forEach(function (tab, k) {
+        tab.setAttribute('aria-selected', String(k === i));
+        tab.tabIndex = k === i ? 0 : -1;
+      });
+      if (focus) tabs[i].focus();
+      movePill(true);
+      var next = make(i);
+      var old = list;
+      list = next;
+      if (!old || reduceMotion) {
+        if (old) old.remove();
+        panel.appendChild(next);
         return;
       }
-      finish(fallbackCopy(text));
+      Array.prototype.forEach.call(next.children, function (row) {
+        row.style.transform = 'translateX(' + (dir * 70) + '%)';
+        row.style.opacity = '0';
+      });
+      panel.appendChild(next);
+      void next.offsetWidth;
+      Array.prototype.forEach.call(next.children, function (row) {
+        row.style.transform = '';
+        row.style.opacity = '';
+      });
+      Array.prototype.forEach.call(old.children, function (row) {
+        row.style.transform = 'translateX(' + (-dir * 60) + '%)';
+        row.style.opacity = '0';
+      });
+      setTimeout(function () { if (old.isConnected) old.remove(); }, 520);
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(i); });
+      tab.addEventListener('keydown', function (event) {
+        var next = event.key === 'ArrowRight' ? (i + 1) % tabs.length : event.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : -1;
+        if (next >= 0) {
+          event.preventDefault();
+          select(next, true);
+        }
+      });
+    });
+    list = make(0);
+    panel.appendChild(list);
+    tabs.forEach(function (tab, i) { tab.tabIndex = i === 0 ? 0 : -1; });
+    movePill(false);
+    window.addEventListener('resize', function () { movePill(false); });
+  });
+
+  // #044 FAQ accordion
+  Array.prototype.forEach.call(document.querySelectorAll('.u044'), function (root) {
+    var items = Array.prototype.slice.call(root.querySelectorAll('.u044-it'));
+    if (!items.length) return;
+    var questions = items.map(function (item) { return item.querySelector('.u044-q'); });
+    var uid = 'u044-' + Math.random().toString(36).slice(2, 7);
+    items.forEach(function (item, i) {
+      var question = questions[i];
+      var body = item.querySelector('.u044-body');
+      question.id = uid + '-q' + i;
+      body.id = uid + '-a' + i;
+      question.setAttribute('aria-controls', body.id);
+      body.setAttribute('aria-labelledby', question.id);
+    });
+
+    function setOpen(item, open) {
+      item.classList.toggle('open', open);
+      item.querySelector('.u044-q').setAttribute('aria-expanded', String(open));
+    }
+
+    items.forEach(function (item, i) {
+      setOpen(item, item.classList.contains('open'));
+      questions[i].addEventListener('click', function () {
+        var willOpen = !item.classList.contains('open');
+        items.forEach(function (other) { if (other !== item) setOpen(other, false); });
+        setOpen(item, willOpen);
+      });
+      questions[i].addEventListener('keydown', function (event) {
+        var next = event.key === 'ArrowDown' ? i + 1 : event.key === 'ArrowUp' ? i - 1 : event.key === 'Home' ? 0 : event.key === 'End' ? questions.length - 1 : -1;
+        if (next >= 0) {
+          event.preventDefault();
+          questions[(next + questions.length) % questions.length].focus();
+        }
+      });
     });
   });
 })();
