@@ -71,11 +71,22 @@
   });
 
   // #039 Sliding pill tabs — 四个世界
+  var ICONS = {
+    castle: '<path d="M10 5V3" /><path d="M14 5V3" /><path d="M15 21v-3a3 3 0 0 0-6 0v3" /><path d="M18 3v8" /><path d="M18 5H6" /><path d="M22 11H2" /><path d="M22 9v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9" /><path d="M6 3v8" />',
+    house: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />',
+    mountain: '<path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" />',
+    tent: '<path d="M3.5 21 14 3" /><path d="M20.5 21 10 3" /><path d="M15.5 21 12 15l-3.5 6" /><path d="M2 21h20" />',
+    'chevron-right': '<path d="m9 18 6-6-6-6" />'
+  };
+  function icon(name) {
+    return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
+  }
+
   var WORLDS = [
-    { name: '主城', icon: '主', desc: '所有功能的枢纽，也是大家的公共客厅。', items: ['银行、签到与每日回收', '权限晋升、称号与家具商城', '程序化地牢入口'] },
-    { name: '家园', icon: '家', desc: '长期生存的世界，你的家在这里。', items: ['领地保护与方块日志', '生活技能、每日任务、钓鱼', '超市经营与农牧烹饪'] },
-    { name: '资源世界', icon: '资', desc: '主世界、地狱、末地三界，随便挖随便探索。', items: ['随机传送，落地即冒险', '五档遗迹怪物，逐人掉落', '劫掠者临时哨点'] },
-    { name: '活动世界', icon: '活', desc: '不定期开放的小游戏与活动场地。', items: ['狼人杀', '近距离语音', '节日主题活动'] }
+    { name: '主城', icon: 'castle', desc: '所有功能的枢纽，也是大家的公共客厅。', items: ['银行、签到与每日回收', '权限晋升、称号与家具商城', '程序化地牢入口'] },
+    { name: '家园', icon: 'house', desc: '长期生存的世界，你的家在这里。', items: ['领地保护与方块日志', '生活技能、每日任务、钓鱼', '超市经营与农牧烹饪'] },
+    { name: '资源世界', icon: 'mountain', desc: '主世界、地狱、末地三界，随便挖随便探索。', items: ['随机传送，落地即冒险', '五档遗迹怪物，逐人掉落', '劫掠者临时哨点'] },
+    { name: '活动世界', icon: 'tent', desc: '不定期开放的小游戏与活动场地。', items: ['狼人杀', '近距离语音', '节日主题活动'] }
   ];
 
   Array.prototype.forEach.call(document.querySelectorAll('.u039'), function (root) {
@@ -104,9 +115,9 @@
       var world = WORLDS[i];
       var ul = document.createElement('ul');
       ul.className = 'u039-list';
-      var rows = ['<li class="u039-row"><span class="u039-art" aria-hidden="true">' + world.icon + '</span><span><b>' + world.name + '</b><small>' + world.desc + '</small></span></li>'];
+      var rows = ['<li class="u039-row"><span class="u039-art" aria-hidden="true">' + icon(world.icon) + '</span><span><b>' + world.name + '</b><small>' + world.desc + '</small></span></li>'];
       world.items.forEach(function (item) {
-        rows.push('<li class="u039-row"><span class="u039-art" aria-hidden="true">·</span><span><b>' + item + '</b><small>' + world.name + '</small></span></li>');
+        rows.push('<li class="u039-row"><span class="u039-art" aria-hidden="true">' + icon('chevron-right') + '</span><span><b>' + item + '</b><small>' + world.name + '</small></span></li>');
       });
       ul.innerHTML = rows.join('');
       return ul;

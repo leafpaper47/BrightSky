@@ -369,3 +369,10 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
   .u039-tab { height: 44px; padding: 0 4px; font-size: 13px; }
   .u044-a { padding: 0 16px 16px 16px; }
 }
+
+/* Lucide icons (ISC License) */
+.icon { width: 16px; height: 16px; flex: none; display: inline-block; vertical-align: middle; }
+.doc-icon .icon { width: 20px; height: 20px; }
+.u039-art .icon { width: 20px; height: 20px; }
+.server-top strong { display: inline-flex; align-items: center; gap: 4px; }
+.feature a { display: inline-flex; align-items: center; gap: 4px; }
