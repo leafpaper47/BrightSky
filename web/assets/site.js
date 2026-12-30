@@ -37,7 +37,7 @@
   }
 
   // 滚动渐显（只对内容块生效，不重复给整个 section 加）
-  var revealEls = document.querySelectorAll('.sec-head, .stats > div, .world, .feature, .step, .ledger, .rank-panel, .doc-link, .faq details, .cta h2, .cta p, .cta .ip');
+  var revealEls = document.querySelectorAll('.sec-head, .stat, .world-card, .feature, .step, .ledger, .panel-shell, .doc-card, .faq-list details, .cta-core');
   if (!reduce && 'IntersectionObserver' in window) {
     var revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -93,7 +93,7 @@
 
   // 卡片轻微 3D 倾斜
   if (!reduce && hoverFine) {
-    var tiltEls = document.querySelectorAll('.tile, .feature, .world, .doc-link, .ledger');
+    var tiltEls = document.querySelectorAll('.world-card, .feature, .doc-card, .stat');
     Array.prototype.forEach.call(tiltEls, function (el) {
       el.classList.add('tilt');
       el.addEventListener('pointermove', function (e) {

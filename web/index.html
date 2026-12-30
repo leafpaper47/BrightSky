@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bright Sky · 我的世界服务器官网｜社交生存 · 家园 · 超市经营 · 程序化地牢</title>
 <meta name="description" content="Bright Sky 是一个长期、慢节奏的我的世界 Java 群组生存服务器：家园领地、生活技能、超市经营、钓鱼、程序化地牢与劫掠者哨点。查看新手指南、系统详解与指令速查。">
-<meta name="theme-color" content="#f6f0e2">
+<meta name="theme-color" content="#f7f4ee">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css">
@@ -16,8 +16,8 @@
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="index.html">
-      <img src="logo.png" alt="" width="36" height="36">
-      <span>Bright Sky<small>方块日报 · 官网与文档</small></span>
+      <img src="logo.png" alt="" width="34" height="34">
+      <span>Bright Sky<small>官网 · 玩家文档</small></span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">菜单</button>
     <nav class="nav-links" id="navLinks" aria-label="站内导航">
@@ -26,292 +26,215 @@
       <a href="systems.html">系统详解</a>
       <a href="commands.html">指令速查</a>
       <a href="enchants/">附魔大全</a>
-      <a class="btn btn-gold btn-sm nav-cta" href="#join">加入服务器</a>
+      <a class="btn btn-ghost btn-sm nav-cta" href="#s-hero">加入服务器</a>
     </nav>
   </div>
 </header>
 
 <main>
 
-<section class="hero" id="join">
-  <div class="hero-fx" aria-hidden="true">
-    <canvas class="hero-canvas" id="heroCanvas"></canvas>
-    <span class="px-block b1"></span>
-    <span class="px-block b2"></span>
-    <span class="px-block b3"></span>
-    <span class="px-block b4"></span>
-    <span class="px-block b5"></span>
-    <span class="px-block b6"></span>
-  </div>
-
-  <div class="wrap hero-in">
+<!-- 1. HERO -->
+<section class="ref hero" id="s-hero">
+  <div class="hero-bg-orb orb-a" aria-hidden="true"></div>
+  <div class="hero-bg-orb orb-b" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
     <div class="hero-copy">
-      <div class="hero-topline">
-        <span class="live"><span class="live-dot" aria-hidden="true"></span>BRIGHT SKY / ONLINE</span>
-        <span>Minecraft Java 群组生存服 · 26.3</span>
-        <span>QQ 839663702</span>
-      </div>
-      <h1 class="hero-title"><span class="line-1">先安个家，</span><span class="line-2">再去看世界。</span></h1>
-      <div class="hero-sub">Bright Sky · 长期社交生存</div>
-      <p class="hero-lead">不追着版本跑，也不催你毕业。和朋友住在同一个世界，做点生意、养点鱼、打点怪，慢慢把自己的故事写下去。</p>
-
+      <span class="eyebrow"><span class="dot"></span>Minecraft Java 群组生存服 · 26.3</span>
+      <h1><span class="hero-logo">Bright Sky</span>先安个家，<br>再去看世界。</h1>
+      <p class="lead">不追着版本跑，也不催你毕业。和朋友住在同一个世界，做点生意、养点鱼、打点怪，慢慢把自己的故事写下去。</p>
       <div class="hero-actions">
-        <button class="ip" type="button" data-copy="Bright-Sky.cn" aria-label="复制服务器地址 Bright-Sky.cn">
-          <span class="ip-address">Bright-Sky.cn</span>
-          <span class="ip-hint"><span class="copy-label">点击复制服务器地址</span></span>
+        <button class="btn copy-btn" type="button" data-copy="Bright-Sky.cn" aria-label="复制服务器地址 Bright-Sky.cn">
+          <span><span class="copy-label-main">Bright-Sky.cn</span><span class="copy-label-sub copy-label">点击复制服务器地址</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
         </button>
-        <a class="btn" href="guide.html">先看怎么开始</a>
+        <a class="btn btn-ghost" href="guide.html">先看怎么开始</a>
       </div>
+      <div class="hero-meta"><span>版本 <b>Java 26.1 – 26.3</b></span><span>交流群 <b>QQ 839663702</b></span><span>长期 <b>社交生存</b></span></div>
+    </div>
+    <div class="hero-visual-shell">
+      <div class="shell">
+        <div class="core hero-visual-core">
+          <div class="world-scene">
+            <svg viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" role="presentation">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f0e4"/><stop offset="1" stop-color="#f4eadc"/></linearGradient>
+              </defs>
+              <rect width="640" height="520" fill="url(#sky)"/>
+              <circle cx="510" cy="96" r="42" fill="#f6e7cc"/>
+              <g class="cloud" fill="#fffaf0" opacity=".86">
+                <rect x="100" y="86" width="80" height="18" rx="0"/><rect x="124" y="68" width="44" height="18"/><rect x="190" y="92" width="46" height="14"/>
+                <rect x="418" y="152" width="60" height="14"/><rect x="436" y="138" width="34" height="14"/>
+              </g>
+              <polygon points="0,390 0,280 80,280 80,244 150,244 150,300 230,300 230,390" fill="#c7d5c1"/>
+              <polygon points="180,390 180,310 260,310 260,268 330,268 330,310 410,310 410,390" fill="#b8cbb6"/>
+              <polygon points="390,390 390,310 470,310 470,262 540,262 540,286 640,286 640,390" fill="#c5d4bf"/>
+              <rect x="0" y="380" width="640" height="140" fill="#9eb59a"/>
+              <rect x="0" y="380" width="640" height="8" fill="#b9cbb4"/>
+              <rect x="0" y="470" width="640" height="50" fill="#6f8f73"/>
+              <rect x="0" y="470" width="640" height="6" fill="#85a085"/>
+              <!-- 主城 -->
+              <g>
+                <rect x="44" y="326" width="92" height="72" rx="2" fill="#f2e8d6"/>
+                <rect x="34" y="302" width="24" height="34" fill="#e7d8c0"/>
+                <rect x="122" y="302" width="24" height="34" fill="#e7d8c0"/>
+                <rect x="72" y="286" width="36" height="42" fill="#f6ecdb"/>
+                <rect x="78" y="358" width="26" height="40" fill="#6c7a67"/>
+                <rect x="70" y="270" width="40" height="12" fill="#c97a62"/>
+                <rect x="52" y="342" width="16" height="14" fill="#f3d8a4"/>
+                <rect x="112" y="342" width="16" height="14" fill="#f3d8a4"/>
+              </g>
+              <!-- 家园 -->
+              <g>
+                <rect x="264" y="366" width="78" height="50" fill="#f2e8d6"/>
+                <polygon points="250,370 303,326 356,370" fill="#c97a62"/>
+                <rect x="292" y="386" width="22" height="30" fill="#6c7a67"/>
+                <rect x="268" y="378" width="18" height="16" fill="#f3d8a4"/>
+              </g>
+              <!-- 资源矿井 -->
+              <g>
+                <rect x="436" y="356" width="86" height="52" fill="#aebfb5"/>
+                <rect x="426" y="334" width="18" height="74" fill="#7f9689"/>
+                <rect x="514" y="334" width="18" height="74" fill="#7f9689"/>
+                <rect x="446" y="340" width="66" height="14" fill="#e7d2b4"/>
+                <rect x="466" y="378" width="24" height="30" fill="#6c7a67"/>
+              </g>
+              <!-- 活动帐篷 -->
+              <g>
+                <polygon points="560,408 606,340 652,408" fill="#e2c79e"/>
+                <rect x="598" y="374" width="20" height="34" fill="#6c7a67"/>
+                <rect x="614" y="334" width="5" height="42" fill="#5d7a63"/>
+                <rect x="619" y="330" width="20" height="12" fill="#8ea88e"/>
+              </g>
+              <!-- 路径 -->
+              <path d="M92 426 C180 402 220 440 302 420 S410 400 480 420 S570 410 612 430" fill="none" stroke="#f7f4ee" stroke-width="7" stroke-dasharray="14 10"/>
+              <g fill="#5d7a63"><circle cx="92" cy="426" r="7"/><circle cx="302" cy="420" r="7"/><circle cx="480" cy="420" r="7"/><circle cx="612" cy="430" r="7"/></g>
+            </svg>
+          </div>
+          <div class="hero-route-title">一条路线，四种心情</div>
+          <div class="route-strip"><span class="route-pill"><b>主城</b> · 认识世界</span><span class="route-pill"><b>家园</b> · 住下来</span><span class="route-pill"><b>资源</b> · 去冒险</span><span class="route-pill"><b>活动</b> · 换玩法</span></div>
+        </div>
+      </div>
+      <div class="visual-chip">四个子服 · 一条路线</div>
+      <div class="visual-float"><div class="core"><div class="label">世界网络状态</div><strong>● Bright Sky / ONLINE</strong></div></div>
+    </div>
+  </div>
+</section>
 
-      <div class="hero-meta">
-        <span>群组 <b>主城 / 家园 / 资源 / 活动</b></span>
-        <span>版本 <b>Java 26.1 – 26.3</b></span>
-        <span>交流群 <b>QQ 839663702</b></span>
+<!-- 2. STATS -->
+<section class="ref" id="s-stats">
+  <div class="wrap">
+    <div class="shell">
+      <div class="core stat-band">
+        <div class="stat"><strong data-count="1600" data-suffix="+">1600+</strong><span>自定义物品</span></div>
+        <div class="stat"><strong data-count="1100" data-suffix="+">1100+</strong><span>合成配方</span></div>
+        <div class="stat"><strong data-count="253">253</strong><span>附魔与技能</span></div>
+        <div class="stat"><strong data-count="4">4</strong><span>各具特色的子服</span></div>
       </div>
     </div>
+    <div class="stat-note"><span>一个长期、慢节奏的方块世界</span><span>主城 / 家园 / 资源世界 / 活动世界</span></div>
+  </div>
+</section>
 
-    <aside class="hero-panel" aria-label="世界网络状态">
-      <div class="hero-panel-head"><span>WORLD WINDOW</span><strong>● ONLINE</strong></div>
-      <h2>一条路线，四种心情</h2>
-      <div class="network-route">
-        <a class="route-node" href="#servers"><b>主城</b><small>认识世界</small></a>
-        <a class="route-node" href="#servers"><b>家园</b><small>住下来</small></a>
-        <a class="route-node" href="#servers"><b>资源</b><small>去冒险</small></a>
-        <a class="route-node" href="#servers"><b>活动</b><small>换玩法</small></a>
+<!-- 3. WORLDS -->
+<section class="ref" id="s-worlds">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-kicker">四个子服</div><h2 class="sec-title">四个子服，<br>一种生活</h2></div>
+      <div class="right"><p class="sec-intro">通过群组网络互相连通，在游戏里的传送菜单即可穿梭，不用重新连接。</p></div>
+    </div>
+    <div class="world-grid">
+      <article class="world-card"><div class="core"><div class="world-top"><span class="world-icon"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="1" y="6" width="8" height="3" fill="#c97a62"/><rect x="2" y="3" width="6" height="3" fill="#f2e8d6"/><rect x="4" y="1" width="2" height="2" fill="#5d7a63"/></svg></span><h3>主城</h3></div><p>所有功能的枢纽，也是大家的公共客厅。</p><ul><li>银行、签到与每日回收</li><li>权限晋升、称号与家具商城</li><li>程序化地牢入口</li></ul></div></article>
+      <article class="world-card"><div class="core"><div class="world-top"><span class="world-icon"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="2" y="4" width="6" height="5" fill="#f2e8d6"/><polygon points="1,4 5,1 9,4" fill="#c97a62"/><rect x="4" y="6" width="2" height="3" fill="#6c7a67"/><rect x="2" y="5" width="1" height="1" fill="#f3d8a4"/></svg></span><h3>家园</h3></div><p>长期生存的世界，你的家在这里。</p><ul><li>领地保护与方块日志</li><li>生活技能、每日任务、钓鱼</li><li>超市经营与农牧烹饪</li></ul></div></article>
+      <article class="world-card"><div class="core"><div class="world-top"><span class="world-icon"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><polygon points="1,9 5,1 9,9" fill="#7f9689"/><rect x="4" y="4" width="2" height="2" fill="#dfe9dc"/><rect x="3" y="7" width="4" height="2" fill="#252721"/></svg></span><h3>资源世界</h3></div><p>主世界、地狱、末地三界，随便挖随便探索。</p><ul><li>随机传送，落地即冒险</li><li>五档遗迹怪物，逐人掉落</li><li>劫掠者临时哨点</li></ul></div></article>
+      <article class="world-card"><div class="core"><div class="world-top"><span class="world-icon"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><polygon points="1,9 5,2 9,9" fill="#e2c79e"/><rect x="4" y="7" width="2" height="2" fill="#252721"/><rect x="5" y="1" width="1" height="1" fill="#fff"/></svg></span><h3>活动世界</h3></div><p>不定期开放的小游戏与活动场地。</p><ul><li>狼人杀</li><li>近距离语音</li><li>节日主题活动</li></ul></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FEATURES -->
+<section class="ref" id="s-features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-kicker">玩法索引</div><h2 class="sec-title">在这里可以做什么</h2></div>
+      <div class="right"><p class="sec-intro">每一套系统都能单独玩很久，也可以串成属于你自己的节奏。</p></div>
+    </div>
+    <div class="feature-grid">
+      <article class="feature"><div class="core"><span class="feature-tag">经营</span><h3>经营一家超市</h3><p>圈一块地、放一张收银台，就能开张。14 种店型任选，接待顾客完成订单赚取客流量，再升级店面、雇店员。</p><a href="systems.html#supermarket">了解超市 →</a></div></article>
+      <article class="feature"><div class="core"><span class="feature-tag">冒险</span><h3>程序化地牢</h3><p>每次进入都会重新拼装房间的副本。带上最多 9 件装备，单人或组队最多 4 人，击败守望者圣所的 Boss。</p><a href="systems.html#dungeon">了解地牢 →</a></div></article>
+      <article class="feature"><div class="core"><span class="feature-tag">事件</span><h3>劫掠者临时哨点</h3><p>每天随机出现 3 次，全服播报坐标。带上一颗绿宝石开启进攻，清空五个阶段后才能攻击本体。</p><a href="systems.html#outpost">了解哨点 →</a></div></article>
+      <article class="feature"><div class="core"><span class="feature-tag">成长</span><h3>11 项生活技能</h3><p>农业、采集、挖矿、钓鱼、弓术、格斗……每项最高 100 级，升级解锁被动能力和一个法力主动技。</p><a href="systems.html#skills">了解技能 →</a></div></article>
+      <article class="feature"><div class="core"><span class="feature-tag">生活</span><h3>钓鱼与收藏</h3><p>约 90 种鱼、6 种钓竿、13 种鱼饵。不同的「香」能把对应时段的鱼钓上来，鱼获自动收进渔袋。</p><a href="systems.html#fishing">了解钓鱼 →</a></div></article>
+      <article class="feature"><div class="core"><span class="feature-tag">世界</span><h3>信仰与神灵</h3><p>从 10 位神灵中选择你的信仰，献上供品换取加成。从司长生到飞天意面神教，总有一位适合你。</p><a href="systems.html#faith">了解信仰 →</a></div></article>
+      <article class="feature"><div class="core"><span class="feature-tag">制作</span><h3>烹饪与酿酒</h3><p>灶台、砧板、厨具架一应俱全。种出来的作物可以做成一顿正餐，也能放进橡木桶慢慢酿成一坛酒。</p><a href="systems.html#cooking">了解烹饪 →</a></div></article>
+      <article class="feature"><div class="core"><span class="feature-tag">探索</span><h3>遗迹探索</h3><p>资源世界里散落着遗迹结构，普通、优秀、稀有、史诗、传奇五档怪物守着战利品，掉落按玩家独立结算。</p><a href="systems.html#relics">了解遗迹 →</a></div></article>
+      <article class="feature"><div class="core"><span class="feature-tag">收集</span><h3>附魔与装备</h3><p>253 项附魔与技能可以查询：按名称搜索，或者按装备反查能附什么，点开查看完整数值。</p><a href="enchants/">打开附魔大全 →</a></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. START + ECONOMY -->
+<section class="ref" id="s-start">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="sec-kicker">Getting started</div><h2 class="sec-title">三步开始你的生活</h2></div>
+      <div class="right"><p class="sec-intro">从进服到拥有第一块领地，再开始经营自己的超市。</p></div>
+    </div>
+    <div class="start-econ">
+      <div class="panel-shell"><div class="panel-core">
+        <div class="step"><div class="step-num">1</div><div><h4>添加服务器</h4><p>在多人游戏里添加 Bright-Sky.cn。支持 Java 版 26.1 到 26.3，推荐使用 26.3。首次进入请同意服务器资源包，自定义物品的贴图由它提供。</p></div></div>
+        <div class="step"><div class="step-num">2</div><div><h4>领取第一天</h4><p>上线后输入 /signin 签到，每天固定获得一个每日快递和 100 霞珀。快递箱能开出材料、保险券，运气好还有纸板鞘翅。</p></div></div>
+        <div class="step"><div class="step-num">3</div><div><h4>安顿下来</h4><p>打开主菜单 /main，在传送菜单里前往家园，圈一块属于自己的领地。之后接几个每日任务，去资源世界挖矿，或者直接开始筹备你的超市。</p></div></div>
+      </div></div>
+      <div>
+        <div class="panel-shell"><div class="panel-core">
+          <h3>一种货币：霞珀</h3>
+          <p style="color:var(--muted);font-size:14px;margin-bottom:18px">它既在背包里以实体形式存在，也可以存进账户，1 个实体霞珀兑换 100 霞珀余额。</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+            <div class="ledger"><h3><span class="coin"></span>怎么赚</h3><ul><li>每日签到，固定 100 霞珀</li><li>完成每日任务，在任务商店兑换</li><li>经营超市，用客流量兑换</li><li>把多余物品卖给回收商店</li><li>探索冒险与击杀遗迹精英怪</li></ul></div>
+            <div class="ledger"><h3><span class="coin"></span>怎么花</h3><ul><li>晋升权限组，解锁更多功能</li><li>购买保险，在资源世界死亡不掉落</li><li>资源世界随机传送，每次 100 霞珀</li><li>系统商店购买家具、附魔与材料</li><li>超市进货与店面升级</li></ul></div>
+          </div>
+        </div></div>
+        <div class="panel-shell rank-shell"><div class="panel-core rank-core">
+          <h3>权限晋升</h3><p>在主城的晋升菜单里用霞珀逐级晋升，每一级都会解锁新的权限。</p>
+          <table class="ranks"><thead><tr><th>等级</th><th>称号</th><th>所需霞珀</th></tr></thead><tbody><tr><td>Lv.1</td><td>旅者</td><td>1,000</td></tr><tr><td>Lv.2</td><td>造师</td><td>5,000</td></tr><tr><td>Lv.3</td><td>领主</td><td>10,000</td></tr></tbody></table>
+        </div></div>
       </div>
-      <div class="hero-window" aria-hidden="true">
-        <svg viewBox="0 0 320 156" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" role="presentation" focusable="false">
-          <rect width="320" height="156" fill="#bfe3f0"/>
-          <rect x="266" y="14" width="24" height="24" fill="#f2c84b" stroke="#1a221d" stroke-width="2"/>
-          <g fill="#fffaf0">
-            <rect x="34" y="24" width="24" height="7"/><rect x="42" y="17" width="16" height="7"/><rect x="58" y="27" width="18" height="6"/>
-          </g>
-          <g class="cloud" fill="#fffaf0">
-            <rect x="150" y="20" width="20" height="6"/><rect x="158" y="13" width="14" height="7"/><rect x="170" y="22" width="16" height="5"/>
-          </g>
-          <g class="cloud cloud-2" fill="#eaf6fb">
-            <rect x="220" y="42" width="16" height="5"/><rect x="226" y="37" width="10" height="6"/>
-          </g>
-          <polygon points="0,128 0,98 26,98 26,86 54,86 54,106 86,106 86,128" fill="#7fc76d"/>
-          <polygon points="78,128 78,108 104,108 104,94 128,94 128,110 154,110 154,128" fill="#5cae63"/>
-          <polygon points="208,128 208,108 232,108 232,94 258,94 258,82 282,82 282,98 320,98 320,128" fill="#69b86b"/>
-          <rect x="0" y="128" width="320" height="28" fill="#2c8c5e"/>
-          <rect x="0" y="128" width="320" height="4" fill="#57b07a"/>
-          <rect x="0" y="144" width="320" height="12" fill="#1a221d"/>
-          <!-- 主城城堡 -->
-          <g>
-            <rect x="20" y="98" width="34" height="32" fill="#f4e4bd" stroke="#1a221d" stroke-width="2"/>
-            <rect x="14" y="88" width="10" height="16" fill="#e5cfa0" stroke="#1a221d" stroke-width="2"/>
-            <rect x="50" y="88" width="10" height="16" fill="#e5cfa0" stroke="#1a221d" stroke-width="2"/>
-            <rect x="30" y="84" width="14" height="14" fill="#f8edce" stroke="#1a221d" stroke-width="2"/>
-            <rect x="32" y="108" width="10" height="22" fill="#1a221d"/>
-            <rect x="28" y="78" width="18" height="6" fill="#ee5a44" stroke="#1a221d" stroke-width="2"/>
-          </g>
-          <!-- 家园小屋 -->
-          <g>
-            <rect x="106" y="108" width="32" height="22" fill="#f4e4bd" stroke="#1a221d" stroke-width="2"/>
-            <polygon points="98,110 122,92 146,110" fill="#ee5a44" stroke="#1a221d" stroke-width="2"/>
-            <rect x="116" y="118" width="10" height="12" fill="#1a221d"/>
-            <rect x="104" y="112" width="8" height="7" fill="#f2c84b"/>
-          </g>
-          <!-- 资源矿洞 -->
-          <g>
-            <rect x="186" y="108" width="38" height="22" fill="#8ea6a5" stroke="#1a221d" stroke-width="2"/>
-            <rect x="180" y="100" width="9" height="30" fill="#5e7775" stroke="#1a221d" stroke-width="2"/>
-            <rect x="220" y="100" width="9" height="30" fill="#5e7775" stroke="#1a221d" stroke-width="2"/>
-            <rect x="190" y="104" width="30" height="5" fill="#f2c84b" stroke="#1a221d" stroke-width="2"/>
-            <rect x="201" y="120" width="9" height="10" fill="#1a221d"/>
-          </g>
-          <!-- 活动帐篷 -->
-          <g>
-            <polygon points="258,132 278,104 298,132" fill="#f2c84b" stroke="#1a221d" stroke-width="2"/>
-            <rect x="277" y="116" width="9" height="16" fill="#1a221d"/>
-            <rect x="282" y="98" width="3" height="16" fill="#1a221d"/>
-            <rect x="285" y="96" width="10" height="6" fill="#1466d6"/>
-          </g>
-          <!-- 路线 -->
-          <path d="M42 138 C72 128 86 128 116 138 S160 128 198 138 S246 128 278 138" fill="none" stroke="#f6f0e2" stroke-width="3" stroke-dasharray="6 4"/>
-          <g stroke="#1a221d" stroke-width="2">
-            <rect x="37" y="132" width="8" height="8" fill="#ee5a44"/>
-            <rect x="112" y="132" width="8" height="8" fill="#f2c84b"/>
-            <rect x="194" y="132" width="8" height="8" fill="#1466d6"/>
-            <rect x="274" y="132" width="8" height="8" fill="#2c8c5e"/>
-          </g>
-        </svg>
-      </div>
-      <div class="hero-panel-foot"><span>世界网络状态</span><strong>Bright Sky / ONLINE</strong></div>
-      <a class="btn btn-ghost btn-sm" href="#servers" style="margin-top:10px">展开世界地图 →</a>
-    </aside>
-  </div>
-  <a class="scroll-cue" href="#servers" aria-label="向下浏览"><span></span></a>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="stats">
-      <div><b data-count="1600" data-suffix="+">1600+</b><span>自定义物品</span></div>
-      <div><b data-count="1100" data-suffix="+">1100+</b><span>合成配方</span></div>
-      <div><b data-count="253">253</b><span>附魔与技能</span></div>
-      <div><b data-count="4">4</b><span>各具特色的子服</span></div>
     </div>
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <div class="ticker-group"><span>社交生存</span><span>家园领地</span><span>11 项生活技能</span><span>超市经营</span><span>程序化地牢</span><span>钓鱼与收藏</span><span>霞珀经济</span><span>劫掠者哨点</span><span>长期不删档</span></div>
-    <div class="ticker-group"><span>社交生存</span><span>家园领地</span><span>11 项生活技能</span><span>超市经营</span><span>程序化地牢</span><span>钓鱼与收藏</span><span>霞珀经济</span><span>劫掠者哨点</span><span>长期不删档</span></div>
-  </div>
-</div>
-
-<section class="section alt" id="servers">
+<!-- 6. DOCS + FAQ + CTA -->
+<section class="ref" id="s-docs">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-kicker">Servers / 四个世界</div>
-      <h2>四个子服，一种生活</h2>
-      <p>通过群组网络互相连通，在游戏里的传送菜单即可穿梭，不用重新连接。</p>
+      <div><div class="sec-kicker">玩家手册</div><h2 class="sec-title">玩家文档</h2></div>
+      <div class="right"><p class="sec-intro">游戏里的主菜单点「维基」就会来到这里。</p></div>
     </div>
-    <div class="worlds">
-      <article class="world">
-        <div class="world-top">
-          <svg class="world-icon" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="6" width="8" height="3" fill="#5a3d26"/><rect x="2" y="3" width="6" height="3" fill="#b9a38a"/><rect x="4" y="1" width="2" height="2" fill="#ee5a44"/></svg>
-          <h3>主城</h3>
-        </div>
-        <div class="world-body">
-          <p>所有功能的枢纽，也是大家的公共客厅。</p>
-          <ul><li>银行、签到与每日回收</li><li>权限晋升、称号与家具商城</li><li>程序化地牢入口</li></ul>
-        </div>
-      </article>
-      <article class="world">
-        <div class="world-top">
-          <svg class="world-icon" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="4" width="6" height="5" fill="#d9b98f"/><polygon points="1,4 5,1 9,4" fill="#c26b4d"/><rect x="4" y="6" width="2" height="3" fill="#5a3d26"/><rect x="2" y="5" width="1" height="1" fill="#f2c84b"/></svg>
-          <h3>家园</h3>
-        </div>
-        <div class="world-body">
-          <p>长期生存的世界，你的家在这里。</p>
-          <ul><li>领地保护与方块日志</li><li>生活技能、每日任务、钓鱼</li><li>超市经营与农牧烹饪</li></ul>
-        </div>
-      </article>
-      <article class="world">
-        <div class="world-top">
-          <svg class="world-icon" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><polygon points="1,9 5,1 9,9" fill="#3c5b58"/><rect x="4" y="4" width="2" height="2" fill="#8fd9ff"/><rect x="3" y="7" width="4" height="2" fill="#1a221d"/></svg>
-          <h3>资源世界</h3>
-        </div>
-        <div class="world-body">
-          <p>主世界、地狱、末地三界，随便挖随便探索。</p>
-          <ul><li>随机传送，落地即冒险</li><li>五档遗迹怪物，逐人掉落</li><li>劫掠者临时哨点</li></ul>
-        </div>
-      </article>
-      <article class="world">
-        <div class="world-top">
-          <svg class="world-icon" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><polygon points="1,9 5,2 9,9" fill="#f2c84b"/><rect x="4" y="7" width="2" height="2" fill="#1a221d"/><rect x="5" y="1" width="1" height="1" fill="#fff"/></svg>
-          <h3>活动世界</h3>
-        </div>
-        <div class="world-body">
-          <p>不定期开放的小游戏与活动场地。</p>
-          <ul><li>狼人杀</li><li>近距离语音</li><li>节日主题活动</li></ul>
-        </div>
-      </article>
+    <div class="doc-grid">
+      <a class="doc-card" href="guide.html"><div class="core"><span class="doc-stamp">指</span><div><h3>新手指南</h3><p>进服前的准备、第一天该做什么、死亡与保险、常见问题。</p></div></div></a>
+      <a class="doc-card" href="systems.html"><div class="core"><span class="doc-stamp">系</span><div><h3>系统详解</h3><p>经济、技能、任务、信仰、钓鱼、超市、地牢、哨点等每个系统的规则与数值。</p></div></div></a>
+      <a class="doc-card" href="commands.html"><div class="core"><span class="doc-stamp">令</span><div><h3>指令速查</h3><p>玩家常用的指令一览，按场景分类。</p></div></div></a>
+      <a class="doc-card" href="enchants/"><div class="core"><span class="doc-stamp">魔</span><div><h3>附魔大全</h3><p>253 项附魔与技能，支持搜索与按装备反查。</p></div></div></a>
     </div>
-  </div>
-</section>
 
-<section class="section" id="features">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">Features / 玩法便签</div>
-      <h2>在这里可以做什么</h2>
-      <p>每一套系统都能单独玩很久，也可以串成属于你自己的节奏。</p>
+    <div class="faq-wrap">
+      <div class="sec-head" style="margin-bottom:24px"><div><div class="sec-kicker">FAQ</div><h2 class="sec-title" style="font-size:clamp(30px,3.2vw,44px)">常见问题</h2></div></div>
+      <div class="shell"><div class="core faq-list">
+        <details><summary>需要什么版本的游戏？</summary><p>Java 版 26.1 到 26.3 都可以进入，推荐使用 26.3 以获得完整的界面与贴图效果。</p></details>
+        <details><summary>没有正版账号可以玩吗？</summary><p>可以，正版账号与离线账号都能进入服务器。</p></details>
+        <details><summary>进入时提示下载资源包，需要同意吗？</summary><p>需要。服务器的大量自定义物品、家具和菜单依靠资源包显示。拒绝后物品会显示为缺失贴图。</p></details>
+        <details><summary>死亡会掉落物品吗？</summary><p>主城和家园不会掉落。资源世界会掉落，建议出发前购买保险：单次 50 霞珀，或 500 霞珀包日。</p></details>
+        <details><summary>怎么保护自己的建筑？</summary><p>在家园用领地工具圈出领地，别人就无法修改或开启其中的方块与容器。所有方块改动都有日志可查，被破坏了可以申请回滚。</p></details>
+        <details><summary>怎么去资源世界？</summary><p>打开传送菜单，选择资源主世界、资源地狱或资源末地。直接传送免费，随机传送每次消耗 100 霞珀。</p></details>
+        <details><summary>服务器是长期服吗？会不会定期删档？</summary><p>是。Bright Sky 定位为长期生存服，家园世界不会重置，可以放心建设。</p></details>
+      </div></div>
     </div>
-    <div class="features">
-      <article class="feature"><span class="feature-tag">经营</span><h3>经营一家超市</h3><p>圈一块地、放一张收银台，就能开张。14 种店型任选，接待顾客完成订单赚取客流量，再升级店面、雇店员。</p><a href="systems.html#supermarket">了解超市 →</a></article>
-      <article class="feature"><span class="feature-tag">冒险</span><h3>程序化地牢</h3><p>每次进入都会重新拼装房间的副本。带上最多 9 件装备，单人或组队最多 4 人，击败守望者圣所的 Boss。</p><a href="systems.html#dungeon">了解地牢 →</a></article>
-      <article class="feature"><span class="feature-tag">事件</span><h3>劫掠者临时哨点</h3><p>每天随机出现 3 次，全服播报坐标。带上一颗绿宝石开启进攻，清空五个阶段后才能攻击本体。</p><a href="systems.html#outpost">了解哨点 →</a></article>
-      <article class="feature"><span class="feature-tag">成长</span><h3>11 项生活技能</h3><p>农业、采集、挖矿、钓鱼、弓术、格斗……每项最高 100 级，升级解锁被动能力和一个法力主动技。</p><a href="systems.html#skills">了解技能 →</a></article>
-      <article class="feature"><span class="feature-tag">生活</span><h3>钓鱼与收藏</h3><p>约 90 种鱼、6 种钓竿、13 种鱼饵。不同的「香」能把对应时段的鱼钓上来，鱼获自动收进渔袋。</p><a href="systems.html#fishing">了解钓鱼 →</a></article>
-      <article class="feature"><span class="feature-tag">世界</span><h3>信仰与神灵</h3><p>从 10 位神灵中选择你的信仰，献上供品换取加成。从司长生到飞天意面神教，总有一位适合你。</p><a href="systems.html#faith">了解信仰 →</a></article>
-      <article class="feature"><span class="feature-tag">制作</span><h3>烹饪与酿酒</h3><p>灶台、砧板、厨具架一应俱全。种出来的作物可以做成一顿正餐，也能放进橡木桶慢慢酿成一坛酒。</p><a href="systems.html#cooking">了解烹饪 →</a></article>
-      <article class="feature"><span class="feature-tag">探索</span><h3>遗迹探索</h3><p>资源世界里散落着遗迹结构，普通、优秀、稀有、史诗、传奇五档怪物守着战利品，掉落按玩家独立结算。</p><a href="systems.html#relics">了解遗迹 →</a></article>
-      <article class="feature"><span class="feature-tag">收集</span><h3>附魔与装备</h3><p>253 项附魔与技能可以查询：按名称搜索，或者按装备反查能附什么，点开查看完整数值。</p><a href="enchants/">打开附魔大全 →</a></article>
-    </div>
-  </div>
-</section>
 
-<section class="section alt" id="start">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">Getting started / 三步出发</div>
-      <h2>三步开始你的生活</h2>
-    </div>
-    <div class="steps">
-      <div class="step" data-step="1"><h3>添加服务器</h3><p>在多人游戏里添加 <code>Bright-Sky.cn</code>。支持 Java 版 26.1 到 26.3，推荐使用 26.3。首次进入请同意服务器资源包，自定义物品的贴图由它提供。</p></div>
-      <div class="step" data-step="2"><h3>领取第一天</h3><p>上线后输入 <code>/signin</code> 签到，每天固定获得一个每日快递和 100 霞珀。快递箱能开出材料、保险券，运气好还有纸板鞘翅。</p></div>
-      <div class="step" data-step="3"><h3>安顿下来</h3><p>打开主菜单 <code>/main</code>，在传送菜单里前往家园，圈一块属于自己的领地。之后接几个每日任务，去资源世界挖矿，或者直接开始筹备你的超市。</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="economy">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">Economy / 经济回执</div>
-      <h2>一种货币：霞珀</h2>
-      <p>服务器里流通的货币叫霞珀。它既在背包里以实体形式存在，也可以存进账户，1 个实体霞珀兑换 100 霞珀余额。</p>
-    </div>
-    <div class="econ">
-      <div class="ledger"><h3><span class="coin"></span>怎么赚</h3><ul><li>每日签到，固定 100 霞珀</li><li>完成每日任务，在任务商店兑换</li><li>经营超市，用客流量兑换</li><li>把多余物品卖给回收商店</li><li>探索冒险与击杀遗迹精英怪</li></ul></div>
-      <div class="ledger"><h3><span class="coin"></span>怎么花</h3><ul><li>晋升权限组，解锁更多功能</li><li>购买保险，在资源世界死亡不掉落</li><li>资源世界随机传送，每次 100 霞珀</li><li>系统商店购买家具、附魔与材料</li><li>超市进货与店面升级</li></ul></div>
-    </div>
-    <div class="rank-panel">
-      <h3>权限晋升</h3>
-      <p>在主城的晋升菜单里用霞珀逐级晋升，每一级都会解锁新的权限。</p>
-      <table class="ranks"><thead><tr><th scope="col">等级</th><th scope="col">称号</th><th scope="col">所需霞珀</th></tr></thead><tbody><tr><td>Lv.1</td><td>旅者</td><td>1,000</td></tr><tr><td>Lv.2</td><td>造师</td><td>5,000</td></tr><tr><td>Lv.3</td><td>领主</td><td>10,000</td></tr></tbody></table>
-    </div>
-  </div>
-</section>
-
-<section class="section alt" id="docs">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-kicker">Manual / 玩家手册</div>
-      <h2>玩家文档</h2>
-      <p>游戏里的主菜单点「维基」就会来到这里。</p>
-    </div>
-    <div class="doc-links">
-      <a class="doc-link" href="guide.html"><span class="doc-stamp" aria-hidden="true">指</span><div><h3>新手指南</h3><p>进服前的准备、第一天该做什么、死亡与保险、常见问题。</p></div></a>
-      <a class="doc-link" href="systems.html"><span class="doc-stamp" aria-hidden="true">系</span><div><h3>系统详解</h3><p>经济、技能、任务、信仰、钓鱼、超市、地牢、哨点等每个系统的规则与数值。</p></div></a>
-      <a class="doc-link" href="commands.html"><span class="doc-stamp" aria-hidden="true">令</span><div><h3>指令速查</h3><p>玩家常用的指令一览，按场景分类。</p></div></a>
-      <a class="doc-link" href="enchants/"><span class="doc-stamp" aria-hidden="true">魔</span><div><h3>附魔大全</h3><p>253 项附魔与技能，支持搜索与按装备反查。</p></div></a>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="faq">
-  <div class="wrap">
-    <div class="sec-head center">
-      <div class="sec-kicker">FAQ / 常见问题</div>
-      <h2>常见问题</h2>
-    </div>
-    <div class="faq">
-      <details><summary>需要什么版本的游戏？</summary><p>Java 版 26.1 到 26.3 都可以进入，推荐使用 26.3 以获得完整的界面与贴图效果。</p></details>
-      <details><summary>没有正版账号可以玩吗？</summary><p>可以，正版账号与离线账号都能进入服务器。</p></details>
-      <details><summary>进入时提示下载资源包，需要同意吗？</summary><p>需要。服务器的大量自定义物品、家具和菜单依靠资源包显示。拒绝后物品会显示为缺失贴图。</p></details>
-      <details><summary>死亡会掉落物品吗？</summary><p>主城和家园不会掉落。资源世界会掉落，建议出发前购买保险：单次 50 霞珀，或 500 霞珀包日。</p></details>
-      <details><summary>怎么保护自己的建筑？</summary><p>在家园用领地工具圈出领地，别人就无法修改或开启其中的方块与容器。所有方块改动都有日志可查，被破坏了可以申请回滚。</p></details>
-      <details><summary>怎么去资源世界？</summary><p>打开传送菜单，选择资源主世界、资源地狱或资源末地。直接传送免费，随机传送每次消耗 100 霞珀。</p></details>
-      <details><summary>服务器是长期服吗？会不会定期删档？</summary><p>是。Bright Sky 定位为长期生存服，家园世界不会重置，可以放心建设。</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="wrap">
-    <h2>今天就来安个家</h2>
-    <p>复制地址，添加到多人游戏，我们在主城等你。</p>
-    <button class="ip" type="button" data-copy="Bright-Sky.cn" aria-label="复制服务器地址 Bright-Sky.cn">
-      <span class="ip-address">Bright-Sky.cn</span>
-      <span class="ip-hint"><span class="copy-label">点击复制服务器地址</span></span>
-    </button>
+    <div class="cta-shell"><div class="cta-core">
+      <h2>今天就来安个家</h2>
+      <p>复制地址，添加到多人游戏，我们在主城等你。</p>
+      <button class="btn copy-btn" type="button" data-copy="Bright-Sky.cn" aria-label="复制服务器地址 Bright-Sky.cn"><span><span class="copy-label-main">Bright-Sky.cn</span><span class="copy-label-sub copy-label">点击复制服务器地址</span></span><span class="arrow">↗</span></button>
+    </div></div>
   </div>
 </section>
 
@@ -319,7 +242,7 @@
 
 <footer class="footer">
   <div class="wrap footer-in">
-    <a class="brand" href="index.html"><img src="logo.png" alt="" width="28" height="28"><span style="font-size:15px">Bright Sky</span></a>
+    <a class="brand" href="index.html"><img src="logo.png" alt="" width="28" height="28"><span style="font-size:14px">Bright Sky</span></a>
     <nav aria-label="页脚导航">
       <a href="guide.html">新手指南</a>
       <a href="systems.html">系统详解</a>
