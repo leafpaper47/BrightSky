@@ -16,7 +16,7 @@
 | 指令速查 | `/commands.html` | 玩家常用指令，按场景分类 |
 | 附魔大全 | `/enchants/` | 253 项附魔与技能，支持搜索与按装备反查 |
 
-游戏内主菜单的「维基」按钮指向本站。首页和文档页是纯静态 HTML/CSS，没有构建步骤，也不依赖任何外部字体、图标库或图片服务。官网首页使用本地打包的 Pixelify Sans 字体和 `assets/hero.svg` 像素背景（来自 MIT 许可的 Blockhaven MC Portal 模板，授权文件位于 `web/assets/fonts/OFL.txt` 与 `web/assets/LICENSE-blockhaven-mc-portal.txt`）。
+游戏内主菜单的「维基」按钮指向本站。首页和文档页是纯静态 HTML/CSS，没有构建步骤，也不依赖任何外部字体、图标库或图片服务。官网采用方块日报风格（纸面配色、粗黑线、硬边投影、像素世界窗口与动态粒子），所有图形均为内联 SVG / CSS 绘制。
 
 ## 目录
 
