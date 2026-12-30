@@ -28,10 +28,11 @@
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
-    var label = btn.textContent;
+    var label = btn.querySelector('.copy-label') || btn;
+    var original = label.textContent;
     function done(ok) {
-      btn.textContent = ok ? '已复制 ✓' : '复制失败';
-      setTimeout(function () { btn.textContent = label; }, 1800);
+      label.textContent = ok ? '已复制 ✓' : '复制失败';
+      setTimeout(function () { label.textContent = original; }, 1800);
     }
     btn.addEventListener('click', function () {
       var text = btn.getAttribute('data-copy');
