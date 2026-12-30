@@ -37,7 +37,7 @@
   }
 
   // 滚动渐显（只对内容块生效，不重复给整个 section 加）
-  var revealEls = document.querySelectorAll('.sec-head, .stat, .world-card, .feature, .step, .ledger, .panel-shell, .doc-card, .faq-list details, .cta-core');
+  var revealEls = document.querySelectorAll('.sec-head, .stats > div, .world, .feature, .step, .ledger, .rank-panel, .doc-link, .faq details, .cta h2, .cta p, .cta .ip');
   if (!reduce && 'IntersectionObserver' in window) {
     var revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -93,7 +93,7 @@
 
   // 卡片轻微 3D 倾斜
   if (!reduce && hoverFine) {
-    var tiltEls = document.querySelectorAll('.world-card, .feature, .doc-card, .stat');
+    var tiltEls = document.querySelectorAll('.world, .feature, .doc-link, .ledger');
     Array.prototype.forEach.call(tiltEls, function (el) {
       el.classList.add('tilt');
       el.addEventListener('pointermove', function (e) {
@@ -138,7 +138,7 @@
   if (!reduce && canvas && canvas.getContext) {
     var ctx = canvas.getContext('2d');
     var particles = [];
-    var palette = ['#9fe079', '#8fd9ff', '#f4c56a', '#f08a6c', '#eae8df'];
+    var palette = ['#5ef2ff', '#c7ff4a', '#ff8a4c', '#ff4f81', '#eef6ff'];
     var width = 0, height = 0, dpr = 1;
     var resize = function () {
       var rect = canvas.getBoundingClientRect();
