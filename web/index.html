@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap nav-in">
@@ -33,6 +34,15 @@
 <main>
 
 <section class="hero" id="join">
+  <div class="hero-fx" aria-hidden="true">
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <span class="px-block b1"></span>
+    <span class="px-block b2"></span>
+    <span class="px-block b3"></span>
+    <span class="px-block b4"></span>
+    <span class="px-block b5"></span>
+    <span class="px-block b6"></span>
+  </div>
   <div class="wrap hero-content">
     <span class="status"><span class="status-dot" aria-hidden="true"></span>Minecraft Java 群组生存服 · 26.3</span>
     <h1 class="wordmark"><span class="w1">Bright</span> <span class="w2">Sky</span></h1>
@@ -57,18 +67,26 @@
       <li><a class="tile" href="enchants/"><span class="tile-icon" aria-hidden="true">魔</span><span><span class="tile-label">附魔大全</span><span class="tile-text">253 项附魔</span></span></a></li>
     </ul>
   </div>
+  <a class="scroll-cue" href="#servers" aria-label="向下浏览"><span></span></a>
 </section>
 
 <section class="section">
   <div class="wrap">
     <div class="stats">
-      <div><b>1600+</b><span>自定义物品</span></div>
-      <div><b>1100+</b><span>合成配方</span></div>
-      <div><b>253</b><span>附魔与技能</span></div>
-      <div><b>4</b><span>各具特色的子服</span></div>
+      <div><b data-count="1600" data-suffix="+">1600+</b><span>自定义物品</span></div>
+      <div><b data-count="1100" data-suffix="+">1100+</b><span>合成配方</span></div>
+      <div><b data-count="253">253</b><span>附魔与技能</span></div>
+      <div><b data-count="4">4</b><span>各具特色的子服</span></div>
     </div>
   </div>
 </section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-group"><span>社交生存</span><span>家园领地</span><span>11 项生活技能</span><span>超市经营</span><span>程序化地牢</span><span>钓鱼与收藏</span><span>霞珀经济</span><span>劫掠者哨点</span><span>长期不删档</span></div>
+    <div class="ticker-group"><span>社交生存</span><span>家园领地</span><span>11 项生活技能</span><span>超市经营</span><span>程序化地牢</span><span>钓鱼与收藏</span><span>霞珀经济</span><span>劫掠者哨点</span><span>长期不删档</span></div>
+  </div>
+</div>
 
 <section class="section alt" id="servers">
   <div class="wrap">
