@@ -46,6 +46,27 @@
     return ok;
   }
 
+  // 滚动揭示：只对内容块做一次渐显，40ms 错峰；减少动态时直接可见
+  var revealSelectors = '.section-head, .u039, .world-features .feature, .steps .step, .ledger, .rank-card, .docs-grid .doc-link, .faq-wrap, .cta';
+  var revealNodes = document.querySelectorAll(revealSelectors);
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
+    Array.prototype.forEach.call(revealNodes, function (node, index) {
+      node.classList.add('reveal');
+      node.style.transitionDelay = Math.min(index % 4, 3) * 40 + 'ms';
+      revealObserver.observe(node);
+    });
+  } else {
+    Array.prototype.forEach.call(revealNodes, function (node) { node.classList.add('is-visible'); });
+  }
+
   // #008 Copy button that turns into a check
   Array.prototype.forEach.call(document.querySelectorAll('.u008'), function (root) {
     var button = root.querySelector('.u008-btn');

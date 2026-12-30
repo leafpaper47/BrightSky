@@ -376,3 +376,61 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
 .u039-art .icon { width: 20px; height: 20px; }
 .server-top strong { display: inline-flex; align-items: center; gap: 4px; }
 .feature a { display: inline-flex; align-items: center; gap: 4px; }
+
+/* ===== Motion polish (emil-design-eng) =====
+   Gate: marketing page; purpose = explanation + feedback.
+   Enter/scroll reveal use opacity + transform only, fast ease-out, reduced-motion aware. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Hero entrance: one-time, short, staggered */
+.hero-note, .hero h1, .hero-sub, .hero-lead, .hero-actions, .hero-meta {
+  animation: heroIn 480ms var(--ease-out) both;
+}
+.hero-note { animation-delay: 0ms; }
+.hero h1 { animation-delay: 60ms; }
+.hero-sub { animation-delay: 120ms; }
+.hero-lead { animation-delay: 180ms; }
+.hero-actions { animation-delay: 240ms; }
+.hero-meta { animation-delay: 300ms; }
+.server-card { animation: cardIn 520ms var(--ease-out) 180ms both; }
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Button press feedback: 160ms, named properties */
+.btn, .doc-link, .u008-btn, .u039-tab, .u044-q {
+  transition: transform 160ms var(--ease-out), background-color 200ms var(--ease-out), color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+.btn:active, .doc-link:active, .u008-btn:active { transform: scale(0.97); }
+
+/* Scroll reveal: compositor-only, 40ms stagger via JS */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 450ms var(--ease-out), transform 450ms var(--ease-out);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Hover motion only on real pointers */
+@media (hover: hover) and (pointer: fine) {
+  .doc-link .doc-icon { transition: transform 200ms var(--ease-out); }
+  .doc-link:hover .doc-icon { transform: translateY(-2px); }
+  .btn .icon { transition: transform 200ms var(--ease-out); }
+  .btn:hover .icon { transform: translateX(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-note, .hero h1, .hero-sub, .hero-lead, .hero-actions, .hero-meta, .server-card {
+    animation: none !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .btn:active, .doc-link:active, .u008-btn:active { transform: none !important; }
+}
